@@ -1,0 +1,18 @@
+{
+  "name": "MIAI 트레이너",
+  "short_name": "MIAI 트레이너",
+  "description": "100% 온디바이스 리치 마작 AI 대국 · AI 2D 복기 · 국면 노트 & What-If 편집기",
+  "start_url": "/miai-trainer/",
+  "scope": "/miai-trainer/",
+  "display": "standalone",
+  "background_color": "#0D1B18",
+  "theme_color": "#0E1A17",
+  "icons": [
+    {
+      "src": "/miai-trainer/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

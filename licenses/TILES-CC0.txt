@@ -1,0 +1,6 @@
+Riichi Mahjong Tile Vectors (FluffyStuff/riichi-mahjong-tiles)
+License: CC0 1.0 Universal (Public Domain)
+https://github.com/FluffyStuff/riichi-mahjong-tiles
+https://creativecommons.org/publicdomain/zero/1.0/
+
+This work is in the public domain. Color palette and porcelain tile framing customized for Miai NAGA Trainer.

@@ -1,0 +1,26 @@
+Audio Assets Third-Party Notices & Licenses
+===========================================
+
+1. Japanese Mahjong Call Voices (public/sounds/voice-female/*.mp3)
+------------------------------------------------------------------
+Credit: VOICEVOX:四国めたん
+Voice Clips: chi, pon, kan, riichi, ron, tsumo, ryukyoku
+Terms of Use:
+- VOICEVOX Engine / Voice Model Terms: https://voicevox.hiroshiba.jp/term/
+- Shikoku Metan (四国めたん) Voice Library Terms: https://zunko.jp/con_ongen_kiyaku.html
+- Commercial and non-commercial use and redistribution permitted with attribution
+  "VOICEVOX:四国めたん". Subsequent recipients must also follow these terms.
+- No endorsement by the voice authors is implied.
+
+2. Physical Tile Clack & Draw SFX (public/sounds/sfx/dahai_0..5.wav, draw.wav, call_slap.wav)
+---------------------------------------------------------------------------------------------
+License: Creative Commons 0 (CC0 1.0 Universal — Public Domain)
+Origin: Freesound CC0 recordings by "jedg"
+  - https://freesound.org/s/505963/ (small single plastic impacts)
+  - https://freesound.org/s/505964/ (small plastic object impacts)
+Pre-sliced & aligned via yinguobing/paidazi (MIT), converted to PCM WAV.
+
+3. Riichi Stick SFX (public/sounds/sfx/riichi_stick.wav)
+--------------------------------------------------------
+License: Creative Commons 0 (CC0 1.0 Universal — Public Domain)
+Origin: OpenGameArt CC0 ("Thwack Sounds" / "54 Casino sound effects") via pwmarcz/autotable.
