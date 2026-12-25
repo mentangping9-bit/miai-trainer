@@ -1,4 +1,4 @@
-const CACHE_NAME = "miai-trainer-shell-v18";
+const CACHE_NAME = "miai-trainer-shell-v19";
 
 const PRECACHE_URLS = [
   "/miai-trainer/manifest.webmanifest",
