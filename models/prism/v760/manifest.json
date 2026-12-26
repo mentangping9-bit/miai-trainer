@@ -1,0 +1,22 @@
+{
+  "model": "epsilon-prism-v760",
+  "architecture": "epsilon-prism-v2",
+  "inputSchema": "eeeb4f583cd2b92a",
+  "headSchema": "391be70aa4a7bf7b",
+  "storage": "fp32",
+  "totalBytes": 7116126,
+  "files": {
+    "backbone.onnx": {
+      "size": 3858884,
+      "sha256": "ebb9668693bac8c343fb21615329161729659b029a59ddf72e30acf7e2aba65a"
+    },
+    "score.onnx": {
+      "size": 2389500,
+      "sha256": "c49a080250556e9d57875df821e1100498243989d308903cba6b22c564a93790"
+    },
+    "gate.onnx": {
+      "size": 867742,
+      "sha256": "a536cb3cd23dd9cc7ba995fa97ab7b70a67ded5f1f66406675efa0f0e5a462e9"
+    }
+  }
+}

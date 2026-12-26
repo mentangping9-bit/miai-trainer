@@ -1,0 +1,9 @@
+{
+  "calls.onnx": "d1d3831105379d7ee2ecd8525097a57fca3a39d2c9046a558df0508026d8b260",
+  "event.onnx": "d943a5ffb18d0e3e6f83ac4de568db998e1cf844475a266485bfa43106a595ce",
+  "init.bin": "2e2688fc3f994bf0e697e2e4367bc19643185667d0f4feaa740388a27ff96941",
+  "main.onnx": "fe5cdba9aec34a3dd336fc82aba8e81f45c6c4bdadca195f15f70c3296ed81bf",
+  "manifest.json": "634d4d6bdd4cf46c34b7102e2d3589d9a759d88aba9db32e442f557a4c1916d8",
+  "pxrw.wasm": "1f5dfe3b5739cd292d482cae4fcfbfcf5cc73251a097439b96adb9f7571a90af",
+  "start.onnx": "96390da1285c3b6ae1dad26aa0059caf4c2874d81ba16ef560f614c3bd1d6ec3"
+}
