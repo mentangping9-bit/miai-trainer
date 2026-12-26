@@ -108,7 +108,7 @@
 - **`국면 편집 (Edit)`**:
   - **손패 · 차례 탭**: `내 차례 (14장)` 또는 `울기 판단 (13장)` 전환, 손패 패 탭 → 34종 패 팔레트로 교체(136장 패 보존·적도라 중복 자동 검증).
   - **국면 · 도라 · 점수 탭**: 장/국, 오야, 본장, 리치봉, 도라 표시패(최대 5장), 4가 점수(`±1k / ±5k` 또는 직접 입력) 수정.
-  - **버림패 · 후로 · 리치 탭**: 좌석별 리치 ON/OFF, 후로 추가/삭제, **버림패 제자리 교체** (기존 버림패 클릭 → 아래 팔레트에서 바꿀 패 선택 시 순서·리치 선언패·쯔모기리 속성을 유지한 채 제자리 교체; 별도 `삭제` 버튼 및 `+ 버림패 추가` 지원).
+  - **버림패 · 후로 · 리치 탭**: 좌석별 리치 ON/OFF, 후로 추가/삭제, **버림패 제자리 교체·삭제** (2D 보드의 강 또는 탭 목록에서 버림패를 직접 클릭해 선택 → 아래 팔레트에서 바꿀 패 선택 시 순서·리치 선언패·쯔모기리 속성을 유지한 채 제자리 교체; 별도 `삭제` 버튼·`Delete` 키 및 `+ 버림패 추가` 지원).
 - 편집 후 **`AI 재분석`**을 누르면 원본 1순위와 편집 후 1순위를 바로 비교할 수 있고, **`편집본 저장`**(What-If 변형 기록) 또는 **`이어 치기`**로 그 국면에서 바로 대국해 볼 수 있습니다.
 - **`설정·라이선스` 탭**: 모든 대국 기록과 국면 노트·메모를 **JSON 백업 파일로 내보내기 / 병합 가져오기**할 수 있습니다.
 
@@ -226,7 +226,7 @@ All neural network inference runs locally inside your browser via **WebGPU or WA
 - **2D Position Editor (`Edit`)**:
   - **Hand · Turn Tab**: Switch between `Your Turn (14)` and `Call Judgment (13)`, tap any hand tile and replace it from the 34-tile palette with real-time 136-tile / red-five conservation checks.
   - **Round · Dora · Scores Tab**: Edit wind/round, dealer, honba, riichi sticks, up to 5 dora indicators, and all 4 player scores.
-  - **Rivers · Calls · Riichi Tab**: Toggle Riichi ON/OFF, add/remove melds, and **replace any discard in-place** (tap an existing discard to select it, then pick a replacement tile from the palette while keeping exact river order, Riichi declaration tile, and tsumogiri flags intact; explicit `Delete` and `+ Discard` append are cleanly separated).
+  - **Rivers · Calls · Riichi Tab**: Toggle Riichi ON/OFF, add/remove melds, and **replace or delete any discard directly from the 2D board river** (click any discard tile on the 2D board or in the river list to select it, then pick a replacement tile from the palette while keeping exact river order, Riichi declaration tile, and tsumogiri flags intact; explicit `Delete` button / `Delete` key and `+ Discard` append are cleanly separated).
 - Click **`Reanalyze`** to compare Original #1 vs. Edited #1, **`Save Edit`** to store a What-If variant, or **`Play On`** to play out the edited position live.
 - **Backup & Restore (`Settings`)**: Export all saved games, bookmarks, memos, and edits to JSON or import & merge from a backup file.
 
