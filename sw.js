@@ -1,4 +1,4 @@
-const CACHE_NAME = "miai-trainer-shell-v29";
+const CACHE_NAME = "miai-trainer-shell-v30";
 
 const scoped = path => new URL(path.slice(1), self.registration.scope).href;
 const PRECACHE_URLS = [

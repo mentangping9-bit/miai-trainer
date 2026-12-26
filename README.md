@@ -56,11 +56,12 @@
 | **Miai B** | 공수 균형 표준형 (`[6, 6, 6, 1]`) | 고유 EV (`pt`) | `A·B·C` 공유 (`0 MB` 추가) |
 | **Miai C** | 라스 회피 수비형 (`[3, 3, 9, 1]`) | 고유 EV (`pt`) | `A·B·C` 공유 (`0 MB` 추가) |
 | **Miai H** | 별도 가중치 라스 회피 특화 | 고유 EV (`pt`) | `49.1 MB` (`H` 선택 시 지연 로드) |
-| **Epsilon-Prism v760** | 경량 FP32 ONNX 모델 | **Miai B 기준 환산 EV (`환산`)** | `6.8 MB` (+ ONNX 런타임 WASM `27.4 MB` 최초 1회) |
+| **Epsilon-Prism v760** | 경량 FP32 ONNX 모델 | **Miai C/H 기준 환산 EV (`×45` 환산)** | `6.8 MB` (+ ONNX 런타임 WASM `27.4 MB` 최초 1회) |
 | **PxR 7M v1.2** | 정책 전용 ONNX + Rust WASM | 미지원 (`—`, 일치율·악수율 중심) | `22.2 MB` (ONNX 런타임 공유) |
 
-> **EV 손실(`pt`) 참고**: Miai 기준 `1.00pt`는 약 `10,000점` 상당의 기대 순위점 차이에 해당합니다.  
-> **큰 EV 손실 배지**: `-0.3↑` (주의) · `-0.6↑` (큰 악수) · `-1.0↑` (치명적 악수)로 구분 표시됩니다.
+> **EV 손실(`pt`) 참고**: Miai 4인 공식 `pt`는 순위점(예: Miai C/H `[+30, +15, 0, -45]`) + 소지점 `(점수 - 25,000) / 10,000` 기준입니다. Epsilon-Prism은 원본 천봉 보상(`[+2/3, +1/3, 0, -1]`)에 `×45`를 곱해 Miai C/H 순위 보상과 정확히 일치시켰습니다.  
+> **5단계 EV 손실 분류 (클릭 시 1번째 → 2번째 → 3번째 순환 이동)**:  
+> `기타 불일치` (`-0.01~0.1`) · `부정확?!` (`-0.1~0.3`) · `실수?` (`-0.3~0.6`) · `대실수??` (`-0.6~1.0`) · `치명적 실수????` (`-1.0↑`)
 
 ---
 
@@ -92,7 +93,7 @@
 ### ③ 대국 종료 · 다중 모델 결과표 · 공통 악수 (`대국 리포트`)
 1. 대국이 끝나면 정산 창 하단의 **「복기할 모델 선택」** 카드에서 비교할 모델(`핵심 3종`, `전체 6종`, 또는 원하는 2~6개 조합)을 체크하고 **`선택한 N개 모델로 복기 · 결과표 & 공통 악수 보기`**를 누릅니다.
 2. 리포트 화면에서 엔진 1개씩 순차 분석(언제든 `취소` 가능)이 진행되며 결과를 로컬에 캐시합니다.
-3. **선택 모델별 결과표**: 모델별 **등급/레이팅 · 1순위 일치율 · 악수율(횟수) · 평균 EV · 누적 EV · 큰 악수(`-1.0↑ / -0.6↑ / -0.3↑`)**를 한눈에 비교하고, 표의 행을 누르면 아래 상세 리포트가 해당 모델 기준으로 전환됩니다.
+3. **선택 모델별 결과표 & 5단계 실수 분포**: 모델별 **등급/레이팅 · 1순위 일치율 · 악수율(횟수) · 평균 EV · 누적 EV · 5단계 실수 분포(`기타 / ?! / ? / ?? / ????`)**를 비교하고, 각 단계 카운트(예: `대실수?? 3`)를 클릭할 때마다 해당 지점으로 순서대로(1번째 → 2번째 → 3번째 → 1번째) 자동 이동합니다.
 4. **공통 악수**: 선택한 **모든 모델이 공통으로 추천하지 않은 수순**만 추려 보여줍니다. 항목을 탭하면 복기 뷰어의 정확히 그 수순으로 이동합니다.
 
 ### ④ 복기 뷰어 (`ReviewViewer`) & 다중 엔진 색상별 동시 그래프
@@ -173,11 +174,12 @@ All neural network inference runs locally inside your browser via **WebGPU or WA
 | **Miai B** | Balanced standard (`[6, 6, 6, 1]`) | Native EV (`pt`) | Shared with `A·B·C` (`0 MB` extra) |
 | **Miai C** | Last-avoidance defensive (`[3, 3, 9, 1]`) | Native EV (`pt`) | Shared with `A·B·C` (`0 MB` extra) |
 | **Miai H** | Dedicated last-avoidance weights | Native EV (`pt`) | `49.1 MB` (lazy-loaded only when selected) |
-| **Epsilon-Prism v760** | Lightweight FP32 ONNX model | **Normalized EV** (scaled `360/7` to Miai B pt) | `6.8 MB` (+ ONNX Runtime WASM `27.4 MB` once) |
+| **Epsilon-Prism v760** | Lightweight FP32 ONNX model | **Normalized EV** (scaled `×45` to Miai C/H pt) | `6.8 MB` (+ ONNX Runtime WASM `27.4 MB` once) |
 | **PxR 7M v1.2** | Policy-only ONNX + Rust WASM | Unavailable (`—`; Agreement & Blunder Rate) | `22.2 MB` (shares ONNX Runtime) |
 
-> **EV Loss (`pt`) Scale**: `1.00pt` corresponds to roughly `10,000` raw table-point equivalent placement value on Miai's scale.  
-> **Major EV-Loss Badges**: `-0.3↑` (Minor), `-0.6↑` (Major), and `-1.0↑` (Severe).
+> **EV Loss (`pt`) Scale**: Official Miai `pt` combines placement bonus (e.g. Miai C/H `[+30, +15, 0, -45]`) plus raw score `(score - 25,000) / 10,000`. Epsilon-Prism's Tenhou utility `[+2/3, +1/3, 0, -1]` scales by exact `×45` to match Miai C/H placement rewards.  
+> **5-Tier EV-Loss Breakdown (click any count to cycle 1st → 2nd → 3rd → 1st)**:  
+> `Minor Diff` (`-0.01~0.1`) · `Inaccuracy?!` (`-0.1~0.3`) · `Mistake?` (`-0.3~0.6`) · `Blunder??` (`-0.6~1.0`) · `Critical????` (`-1.0↑`)
 
 ---
 
@@ -209,7 +211,7 @@ All neural network inference runs locally inside your browser via **WebGPU or WA
 ### 3) Match End · Multi-Model Results Table · Consensus Blunders (`Match Report`)
 1. On the match-end modal, toggle any subset of the 6 models (`Core 3`, `All 6`, or custom) and click **`Review Selected N Models · Results & Consensus`**.
 2. Each selected model runs sequentially (1 engine in RAM at a time; cancellable anytime) and caches results locally.
-3. **Per-Model Results Table**: Compare every selected model's **Grade/Rating, Top-1 Agreement %, Blunder Rate (count), Avg EV Loss, Total EV Loss, and Major Blunders (`-1.0↑ / -0.6↑ / -0.3↑`)**. Click any row to switch the detailed report below to that model.
+3. **Per-Model Results Table & 5-Tier Mistake Counters**: Compare every selected model's **Grade/Rating, Top-1 Agreement %, Blunder Rate (count), Avg EV Loss, Total EV Loss, and 5-tier counts (`Minor / ?! / ? / ?? / ????`)**. Click any tier chip (e.g. `Blunder?? 3`) in the Match End modal, Report, or Review Viewer to jump directly through each occurrence in sequence (`1/3 → 2/3 → 3/3 → 1/3`).
 4. **Consensus Blunders**: Lists every turn that **none** of the selected models recommended; click any entry to jump straight to that turn in the Review Viewer.
 
 ### 4) Review Viewer & Simultaneous Multi-Engine Graphs
