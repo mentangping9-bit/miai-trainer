@@ -1,123 +1,52 @@
-const CACHE_NAME = "miai-trainer-shell-v34";
+const CACHE_NAME = "miai-trainer-shell-v35";
+const scoped = path => new URL(path, self.registration.scope).href;
+const files = [ ["assets/BookmarkDetailView-Dt2rGbVd.js","assets/HistoryView-6dwEzCyE.js","assets/MatchReportView-DtTRrPV3.js","assets/NotebookView-BS07KP2Z.js","assets/PositionEditorView-CUCbiGGq.js","assets/ReviewViewer-BD9xDz-_.js","assets/engine-riichi-DAd0ktf-.js","assets/index-CO4U2lsb.css","assets/index-avbMfRXa.js","assets/multiSessionWorker-BlVaUmac.js","assets/ort.webgpu.min-Dw7Xhf9n.js","assets/ortAssets-8khGSGFs.js","assets/prismAdapter-BksIpMDA.js","assets/prismWorker-DCeftpg9.js","assets/pxrAdapter-DcucJJYR.js","assets/pxrWorker-D6c1x6Uu.js","assets/vendor-dexie-DXXbGjSY.js","assets/vendor-icons-BIkxCSKW.js","assets/vendor-react-C83MwftR.js","assets/vendor-runtime-D_P5QiTl.js","assets/webEngineAdapter-DCZ2aANh.js","icon.svg","index.html","licenses/AUDIO-LICENSES.txt","licenses/MODEL-LICENSE.txt","licenses/Mikiri-MIT.txt","licenses/ORT-MIT.txt","licenses/PRISM-WEIGHTS-MIT.txt","licenses/PXR-MIT.txt","licenses/PXR-WEIGHTS-CC-BY-NC-4.0.txt","licenses/RiichiEnv-Apache-2.0.txt","licenses/TILES-CC0.txt","licenses/Yamawake-MIT.txt","manifest.webmanifest","mikiri/mikiri.json","mikiri/mikiri.mjs","mikiri/mikiri.wasm","mikiri/mikiri_v1.wgsl","sounds/sfx/call_slap.wav","sounds/sfx/dahai_0.wav","sounds/sfx/dahai_1.wav","sounds/sfx/dahai_2.wav","sounds/sfx/dahai_3.wav","sounds/sfx/dahai_4.wav","sounds/sfx/dahai_5.wav","sounds/sfx/draw.wav","sounds/sfx/riichi_stick.wav","sounds/voice-female/chi.mp3","sounds/voice-female/kan.mp3","sounds/voice-female/pon.mp3","sounds/voice-female/riichi.mp3","sounds/voice-female/ron.mp3","sounds/voice-female/ryukyoku.mp3","sounds/voice-female/tsumo.mp3","sounds/voice-male/chi.mp3","sounds/voice-male/kan.mp3","sounds/voice-male/pon.mp3","sounds/voice-male/riichi.mp3","sounds/voice-male/ron.mp3","sounds/voice-male/ryukyoku.mp3","sounds/voice-male/tsumo.mp3","tiles/1m.svg","tiles/1p.svg","tiles/1s.svg","tiles/2m.svg","tiles/2p.svg","tiles/2s.svg","tiles/3m.svg","tiles/3p.svg","tiles/3s.svg","tiles/4m.svg","tiles/4p.svg","tiles/4s.svg","tiles/5m.svg","tiles/5mr.svg","tiles/5p.svg","tiles/5pr.svg","tiles/5s.svg","tiles/5sr.svg","tiles/6m.svg","tiles/6p.svg","tiles/6s.svg","tiles/7m.svg","tiles/7p.svg","tiles/7s.svg","tiles/8m.svg","tiles/8p.svg","tiles/8s.svg","tiles/9m.svg","tiles/9p.svg","tiles/9s.svg","tiles/C.svg","tiles/E.svg","tiles/F.svg","tiles/N.svg","tiles/P.svg","tiles/S.svg","tiles/W.svg"] ].flat();
+const shell = new Set(files.map(scoped));
 
-const scoped = path => new URL(path.slice(1), self.registration.scope).href;
-const PRECACHE_URLS = [
-  "/manifest.webmanifest",
-  "/icon.svg",
-  "/mikiri/mikiri.mjs",
-  "/mikiri/mikiri.wasm",
-  "/mikiri/mikiri.json",
-  "/mikiri/mikiri_v1.wgsl",
-  "/licenses/MODEL-LICENSE.txt",
-  "/licenses/Mikiri-MIT.txt",
-  "/licenses/PRISM-WEIGHTS-MIT.txt",
-  "/licenses/PXR-MIT.txt",
-  "/licenses/PXR-WEIGHTS-CC-BY-NC-4.0.txt",
-  "/licenses/TILES-CC0.txt",
-  "/licenses/AUDIO-LICENSES.txt",
-  "/sounds/sfx/dahai_0.wav",
-  "/sounds/sfx/dahai_1.wav",
-  "/sounds/sfx/dahai_2.wav",
-  "/sounds/sfx/dahai_3.wav",
-  "/sounds/sfx/dahai_4.wav",
-  "/sounds/sfx/dahai_5.wav",
-  "/sounds/sfx/draw.wav",
-  "/sounds/sfx/riichi_stick.wav",
-  "/sounds/sfx/call_slap.wav",
-  "/sounds/voice-male/chi.mp3",
-  "/sounds/voice-male/pon.mp3",
-  "/sounds/voice-male/kan.mp3",
-  "/sounds/voice-male/riichi.mp3",
-  "/sounds/voice-male/ron.mp3",
-  "/sounds/voice-male/tsumo.mp3",
-  "/sounds/voice-male/ryukyoku.mp3",
-  "/sounds/voice-female/chi.mp3",
-  "/sounds/voice-female/pon.mp3",
-  "/sounds/voice-female/kan.mp3",
-  "/sounds/voice-female/riichi.mp3",
-  "/sounds/voice-female/ron.mp3",
-  "/sounds/voice-female/tsumo.mp3",
-  "/sounds/voice-female/ryukyoku.mp3",
-];
-
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches
-      .open(CACHE_NAME)
-      .then(async (cache) => {
-        await cache.addAll(PRECACHE_URLS.map(scoped));
-        // Fetch fresh index.html bypassing HTTP cache for offline fallback
-        try {
-          const freshHtml = await fetch(scoped("/index.html"), { cache: "no-store" });
-          if (freshHtml.ok) {
-            await cache.put(scoped("/index.html"), freshHtml);
-          }
-        } catch {
-          // Ignore offline install error
-        }
-      })
-      .then(() => self.skipWaiting()),
-  );
+self.addEventListener("install", event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll([...shell].map(url => new Request(url, { cache: "reload" })));
+    await self.skipWaiting();
+  })());
 });
 
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(keys.filter((k) => k.startsWith("miai-trainer-shell-") && k !== CACHE_NAME).map((k) => caches.delete(k))),
-      )
-      .then(() => self.clients.claim()),
-  );
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k.startsWith("miai-trainer-shell-") && k !== CACHE_NAME)
+      .map(k => caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
 
-self.addEventListener("fetch", (event) => {
+self.addEventListener("fetch", event => {
   const req = event.request;
-  if (req.method !== "GET") return;
-
-  const url = new URL(req.url);
-  const local = "/" + url.href.slice(self.registration.scope.length);
-  // Skip cross-origin requests and large model weights (managed directly in OPFS with SHA-256)
-  if (url.origin !== self.location.origin) return;
-  if (url.pathname.endsWith(".safetensors") || local.startsWith("/models/")) return;
-
-  // Navigation requests: network-first (bypassing HTTP cache) with cached shell fallback for offline boot
+  if (req.method !== "GET" || !req.url.startsWith(self.registration.scope)) return;
   if (req.mode === "navigate") {
-    event.respondWith(
-      fetch(req, { cache: "no-store" })
-        .then((resp) => {
-          if (resp.ok) {
-            const copy = resp.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(scoped("/index.html"), copy));
-          }
-          return resp;
-        })
-        .catch(() => caches.match(scoped("/index.html"))),
-    );
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(req, { cache: "no-store" });
+        if (response.ok) await cache.put(scoped("index.html"), response.clone());
+        return response;
+      } catch {
+        return (await cache.match(scoped("index.html"))) || Response.error();
+      }
+    })());
     return;
   }
 
-  // Static app assets, WASM runtime, tiles, sounds, and license texts: cache-first with network backfill
-  if (
-    local.startsWith("/assets/") || local.startsWith("/ort/") ||
-    local.startsWith("/mikiri/") ||
-    local.startsWith("/tiles/") ||
-    local.startsWith("/sounds/") ||
-    local.startsWith("/licenses/") ||
-    local === "/icon.svg" ||
-    local === "/manifest.webmanifest"
-  ) {
-    event.respondWith(
-      caches.match(req).then((cached) => {
-        if (cached) return cached;
-        return fetch(req).then((resp) => {
-          if (resp.ok) {
-            const copy = resp.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-          }
-          return resp;
-        });
-      }),
-    );
-  }
+  // The versioned tile and sound requests share the precached file.
+  const url = new URL(req.url);
+  url.search = "";
+  if (!shell.has(url.href)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(url.href);
+    if (cached) return cached;
+    const response = await fetch(req);
+    if (response.status === 200) await cache.put(url.href, response.clone());
+    return response;
+  })());
 });
