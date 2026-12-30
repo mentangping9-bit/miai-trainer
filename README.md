@@ -1,11 +1,11 @@
-# MIAI Trainer — On-Device 4-Player Riichi Mahjong AI Trainer (`v1.0.5`)
+# MIAI Trainer — On-Device 4-Player Riichi Mahjong AI Trainer (`v1.0.6`)
 
 **100% 온디바이스(완전 오프라인 · 무료) 4인 리치 마작 AI 대국 · 도전 모드 예상 등급 & 랭킹 · 5축 약점 EV 리포트 · 복습 퀴즈 · 다중 엔진 복기 & 2D What-If 편집기 (Web + Android APK)**  
 **100% オンデバイス（完全オフライン対応・無料）4人麻雀AI対局・チャレンジ推定段位＆ランキング・5軸弱点EVレポート・復習クイズ・多エンジン検討＆2D What-If 編集ツール（Web + Android APK）**  
 **100% On-Device (Offline-First · Free) 4-Player Riichi Mahjong AI Match, Challenge Expected Tier & Global Ranking, 5-Axis Weakness EV Report, Offline Review Quiz, Multi-Engine Review & 2D What-If Editor (Web + Android APK)**
 
 [![Live App](https://img.shields.io/badge/Play_Now-GitHub_Pages-10B981?style=for-the-badge)](https://mentangping9-bit.github.io/miai-trainer/)
-[![Android APK v1.0.5](https://img.shields.io/badge/Android_APK-v1.0.5_Offline-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/mentangping9-bit/miai-trainer/releases/tag/v1.0.5)
+[![Android APK v1.0.6](https://img.shields.io/badge/Android_APK-v1.0.6_Offline-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/mentangping9-bit/miai-trainer/releases/tag/v1.0.6)
 [![Languages](https://img.shields.io/badge/UI-한국어_%7C_日本語_%7C_English-6366F1?style=for-the-badge)](https://mentangping9-bit.github.io/miai-trainer/?lang=ja)
 [![Inference](https://img.shields.io/badge/AI-100%25_Local_WebGPU_%2F_WASM-0EA5E9?style=for-the-badge)](#architecture-offline-privacy)
 
@@ -13,7 +13,7 @@
 > 🇰🇷 한국어 웹: [https://mentangping9-bit.github.io/miai-trainer/?lang=ko](https://mentangping9-bit.github.io/miai-trainer/?lang=ko)  
 > 🇯🇵 日本語 Web: [https://mentangping9-bit.github.io/miai-trainer/?lang=ja](https://mentangping9-bit.github.io/miai-trainer/?lang=ja)  
 > 🇺🇸 English Web: [https://mentangping9-bit.github.io/miai-trainer/?lang=en](https://mentangping9-bit.github.io/miai-trainer/?lang=en)  
-> 🤖 Android APK (`v1.0.5` · Miai A/B/C 내장 완전 오프라인): [miai-trainer-v1.0.5-android.apk](https://github.com/mentangping9-bit/miai-trainer/releases/download/v1.0.5/miai-trainer-v1.0.5-android.apk)
+> 🤖 Android APK (`v1.0.6` · Miai A/B/C 내장 완전 오프라인): [miai-trainer-v1.0.6-android.apk](https://github.com/mentangping9-bit/miai-trainer/releases/download/v1.0.6/miai-trainer-v1.0.6-android.apk)
 
 **문서 이동 / ガイド / Jump to Guide:** [🇰🇷 한국어 사용 설명서](#korean-guide) · [🇯🇵 日本語ガイド](#japanese-guide) · [🇺🇸 English User Guide](#english-guide) · [📜 라이선스 및 출처 / ライセンス / Licenses](#licenses-credits)
 
@@ -56,14 +56,15 @@
 
 ## 1. 소개 & 핵심 특징
 
-**MIAI Trainer**는 별도 서버나 이용료 없이 PC·모바일 브라우저 및 **Android 앱(`v1.0.5` APK)**에서 실행되는 **4인 리치 마작(아카아리) AI 훈련 · 복기 · 약점 분석 앱**입니다.  
+**MIAI Trainer**는 별도 서버나 이용료 없이 PC·모바일 브라우저 및 **Android 앱(`v1.0.6` APK)**에서 실행되는 **4인 리치 마작(아카아리) AI 훈련 · 복기 · 약점 분석 앱**입니다.  
 모든 대국, AI 추론(WebGPU/WASM), 예상 등급 계산, 약점 리포트, 복습 퀴즈가 사용자 기기 내부에서 **100% 오프라인으로 동작**하며, Android APK에는 기본 `Miai A/B/C` 모델이 내장되어 설치 직후 비행기 모드에서도 바로 플레이할 수 있습니다.
 
 - **🆕 도전 모드 & 공식 예상 등급(작혼·천봉) + 오프라인 우선 글로벌 랭킹**: 실시간 AI 표시를 끈 공정한 반장전(`Miai C` 기준) 결과로 작혼·천봉 예상 등급을 자동 추정합니다. 1~9반장은 `불확실` 안내와 함께 즉시 등급을 보여주며, **10반장 이상**부터 글로벌 Top 50 랭킹에 등록할 수 있습니다. (인터넷은 랭킹 등록·조회 버튼을 누를 때만 잠깐 사용)
-- **5축 실력 그래프**는 후로 판단, 공수 판단, 리치·모도시, 패효율, 조패·타점을 0~100점으로 보여 줍니다. 잘할수록 막대가 길어지며 각 축에 작혼·천봉 예상 등급을 표시합니다.
+- **오각형 5축 방사형 실력 레이더 그래프**는 후로 판단, 공수 판단, 리치·모도시, 패효율, 조패·타점을 0~100점으로 보여 줍니다. 잘할수록 꼭짓점이 바깥으로 뻗으며 각 축에 작혼·천봉 예상 등급을 표시합니다.
+- **이 장면부터 이어 치기**는 복기·편집기·국면 노트에서 새 대국을 시작합니다. **대국 복귀**는 기존 대국으로 돌아갑니다. 불러오는 동안 뒤로 가거나 취소를 누르면 원래 화면에 남습니다.
 - **단판 분석**은 대국 종료 정산 창과 대국 리포트에 이번 판 추정 수준과 운 수치를 표시합니다. 깡 부로에서 적도라(적5)가 두 장으로 보이던 오류도 수정했습니다.
 - **🆕 내 악수(`-0.6pt↑`) & 저장 국면 오프라인 복습 퀴즈**: 대국 중 범한 큰 악수나 `★`로 저장해 둔 국면을 실제 마작 보드에서 직접 타패·후로·리치로 다시 풀어보며 즉시 채점(`정답 / 허용 / 오답`), AI 추천 바·EV 손실 비교, 숙달도 관리를 할 수 있습니다.
-- **🆕 Android 전용 앱 (`v1.0.5` APK) & 모바일 가로 UI 개편**: 기본 가로 모드(세로 전환 가능), `Miai A/B/C` 오프라인 내장, 앱 내 새 버전 자동 업데이트 확인, 모바일 가로 복기 우측 수평 타패 추천도 바, `이전 차이 / 다음 차이`, `< >` 내 턴 이동, `What-If` 직관 UI를 제공합니다.
+- **🆕 Android 전용 앱 (`v1.0.6` APK) & 모바일 가로 UI 개편**: 기본 가로 모드(세로 전환 가능), `Miai A/B/C` 오프라인 내장, 앱 내 새 버전 자동 업데이트 확인, 모바일 가로 복기 우측 수평 타패 추천도 바, `이전 차이 / 다음 차이`, `< >` 내 턴 이동, `What-If` 직관 UI를 제공합니다.
 - **총 6개 오픈소스 마작 AI 모델 & 다중 엔진 동시 그래프**: `Miai A / B / C / H`, `Epsilon-Prism v760`, `PxR 7M v1.2` 지원. 실전 대국에는 1개 워커만 가볍게 띄우고, 대국 후 복기에서는 여러 모델을 비교해 색상별 동시 그래프와 **공통 악수**를 자동 추출합니다.
 - **5단계 EV 실수 분류 & 클릭 순환 이동**: `기타 불일치` / `부정확?!` / `실수?` / `대실수??` / `치명적 실수????` 카운트를 클릭할 때마다 `1/3 → 2/3 → 3/3` 순으로 자동 점프합니다.
 - **국면 북마크 · 학습 메모 · 2D What-If 국면 편집기 · 중단 대국 이어 치기**: 2D 보드 강(버림패) 직접 클릭 교체/삭제 후 AI 재분석 및 이어 치기, 중단 대국 자동 이어 치기, 3개 국어(`한 / 日 / EN`) 즉시 전환을 지원합니다.
@@ -112,7 +113,7 @@
 
 ### ④ 복기 뷰어 & 모바일 가로 복기 UI
 - **색상별 동시 그래프**: 2개 이상 엔진으로 분석한 수순에서는 엔진별 고유 색상 막대(`A` 하늘 · `B` 보라 · `C` 초록 · `H` 금색 · `Prism` 분홍 · `PxR` 주황)를 손패 위와 후로/리치 바에 나란히 표시합니다.
-- **개편된 모바일 가로 복기 UI (`v1.0.5`)**: 우측 전용 패널에 AI 추천 후보가 깔끔한 수평 막대로 표시되며, 하단 컨트롤이 **`이전 국 / 이전 차이 / < (내 이전 턴) / > (내 다음 턴) / 다음 차이 / 다음 국`**으로 정리되었습니다.
+- **개편된 모바일 가로 복기 UI (`v1.0.6`)**: 우측 전용 패널에 AI 추천 후보가 깔끔한 수평 막대로 표시되며, 하단 컨트롤이 **`이전 국 / 이전 차이 / < (내 이전 턴) / > (내 다음 턴) / 다음 차이 / 다음 국`**으로 정리되었습니다.
 - **타임라인 드르륵 스크러버 & 5단계 실수 순환**: 하단 EV 타임라인을 마우스 드래그 또는 터치 스와이프로 연속 이동하고, 5단계 실수 칩 클릭으로 `1/N → 2/N` 순환 이동합니다. 상단 **`What-If`** 버튼으로 현재 국면을 즉시 편집·재분석할 수 있습니다.
 
 ### ⑤ 약점 리포트 · 예상 등급 & 오프라인 우선 글로벌 랭킹 (`약점` 탭)
@@ -136,7 +137,7 @@
 - 저장한 국면을 검색어·태그·메모 유무·모델별로 필터링해 복습하고, 바로 퀴즈로 풀 수 있습니다.
 - **`What-If` 2D 국면 편집기**:
   - **2D 보드 강(버림패) 직접 클릭 편집**: 왼쪽 2D 보드 위 4가 강(버림패)에서 원하는 패를 직접 클릭하면 노란 테두리로 강조되며 오른쪽 교체/삭제 패널이 즉시 열립니다. 순서·리치 선언패(옆눕힘)·쯔모기리 속성을 유지한 채 제자리 교체하거나 `삭제` / `Delete` / `Backspace`로 깔끔히 제거합니다.
-  - 손패·차례(14장/13장), 장/국·오야·본장·도라·4가 점수, 좌석별 리치·후로를 자유롭게 바꾼 뒤 **`AI 재분석`**, **`편집본 저장`**, **`이어 치기`**를 실행할 수 있습니다.
+  - 손패·차례(14장/13장), 장/국·오야·본장·도라·4가 점수, 좌석별 리치·후로를 자유롭게 바꾼 뒤 **`AI 재분석`**, **`편집본 저장`**, **`이 장면부터 이어 치기`**를 실행할 수 있습니다.
 - **`설정·라이선스` 탭**: 모든 대국 기록·국면 노트·약점/퀴즈 데이터를 **JSON 백업 파일로 내보내기 / 병합 가져오기**할 수 있습니다.
 
 ---
@@ -167,7 +168,7 @@
 
 - **100% 오프라인 우선(Offline-First) 설계**: 모든 게임 규칙, AI 추론(WebGPU/WASM), 패보·메모·약점 분석·예상 등급 계산·복습 퀴즈가 사용자 기기 내부(IndexedDB + OPFS)에서만 실행됩니다.
 - **최소 온라인 통신 원칙**: 대국 중에는 외부 네트워크 요청이 **0건**입니다. 예외적으로 사용자가 직접 **`랭킹 등록 / 새로고침`**을 누를 때만 Supabase 랭킹 서버와 잠깐 통신하며(닉네임, 집계 지표, 익명 기기 토큰 해시만 전송 · 패보/개인정보 미전송), Android 앱에서 새 버전 확인 시 GitHub Releases 메타데이터만 조회합니다.
-- **Android APK 설치 (`v1.0.5`)**: [GitHub Releases (`v1.0.5`)](https://github.com/mentangping9-bit/miai-trainer/releases/tag/v1.0.5)에서 `miai-trainer-v1.0.5-android.apk`를 내려받아 설치하면 `Miai A/B/C` 모델이 기본 내장되어 오프라인으로 바로 플레이할 수 있으며, 이후 새 버전 출시 시 앱 내 업데이트 알림과 패치 노트를 확인할 수 있습니다.
+- **Android APK 설치 (`v1.0.6`)**: [GitHub Releases (`v1.0.6`)](https://github.com/mentangping9-bit/miai-trainer/releases/tag/v1.0.6)에서 `miai-trainer-v1.0.6-android.apk`를 내려받아 설치하면 `Miai A/B/C` 모델이 기본 내장되어 오프라인으로 바로 플레이할 수 있으며, 이후 새 버전 출시 시 앱 내 업데이트 알림과 패치 노트를 확인할 수 있습니다.
 - **PWA 앱 설치 & 로컬 실행**: Chrome/Edge "앱 설치" 또는 Safari "홈 화면에 추가"를 지원하며, 이 저장소는 빌드된 정적 배포본이므로 클론 후 아무 정적 HTTP 서버로 바로 실행할 수 있습니다.
   ```bash
   git clone https://github.com/mentangping9-bit/miai-trainer.git
@@ -185,14 +186,15 @@
 
 ## 1. 概要・主な特徴
 
-**MIAI Trainer** は、サーバーや利用料不要でPC・スマホのブラウザおよび **Androidアプリ（`v1.0.5` APK）** から動かせる **4人リーチ麻雀（赤あり）AI練習・検討・弱点分析アプリ** です。  
+**MIAI Trainer** は、サーバーや利用料不要でPC・スマホのブラウザおよび **Androidアプリ（`v1.0.6` APK）** から動かせる **4人リーチ麻雀（赤あり）AI練習・検討・弱点分析アプリ** です。  
 対局・AI推論（WebGPU/WASM）・推定段位計算・弱点レポート・復習クイズのすべてが端末内で **100% オフライン動作** し、Android APKには基本モデル `Miai A/B/C` が同梱されているためインストール直後から機内モードでも遊べます。
 
 - **🆕 チャレンジモード＆公式推定段位（雀魂・天鳳）＋オフライン優先ランキング**: リアルタイムAI表示をロックした公正な半荘戦（`Miai C` 基準）から、雀魂・天鳳の推定段位を算出します。1〜9半荘は「不確実」表記付きで即時表示され、**10半荘以上**でグローバルTop 50ランキング登録が解放されます（通信はランキング登録・更新ボタンを押した瞬間のみ）。
-- **5軸の実力グラフ**で鳴き判断、押し引き、リーチ・戻し、牌効率、手作り・打点を0〜100点で表示します。得意な項目ほど棒が長く、各項目で雀魂・天鳳の推定段位を確認できます。
+- **五角形の実力レーダーチャート**で鳴き判断、押し引き、リーチ・戻し、牌効率、手作り・打点を0〜100点で表示します。得意な項目ほど外側に広がり、各項目で雀魂・天鳳の推定段位を確認できます。
+- **この局面から打つ**で新しい対局を開始し、**対局に戻る**で元の対局に復帰します。読み込み中に戻る操作をするとキャンセルされ、元の画面に残ります。
 - **対局終了時の精算画面と対局レポート**に、その対局の推定段位と運指数を表示します。槓の際に赤ドラ（赤5）が2枚表示される不具合も修正しました。
 - **🆕 自分の悪手（`-0.6pt↑`）＆保存局面のオフライン復習クイズ**: 対局でやらかした大悪手や `★` 保存した局面を、実戦と同じ麻雀卓上で実際に打牌・鳴き・立直して解き直せます。即時採点（`正解 / 許容 / 不正解`）・AI推奨バー＆EV損失比較・習熟度管理に対応。
-- **🆕 Androidアプリ（`v1.0.5` APK）＆モバイル横画面検討UI刷新**: Androidアプリは横画面デフォルト（縦画面切替可）・`Miai A/B/C` 同梱オフライン動作・アプリ内アップデート通知に対応。モバイル横画面の検討UIも右側水平推奨バー・`前の違い / 次の違い`・`< >` 自番移動・`What-If` へ刷新しました。
+- **🆕 Androidアプリ（`v1.0.6` APK）＆モバイル横画面検討UI刷新**: Androidアプリは横画面デフォルト（縦画面切替可）・`Miai A/B/C` 同梱オフライン動作・アプリ内アップデート通知に対応。モバイル横画面の検討UIも右側水平推奨バー・`前の違い / 次の違い`・`< >` 自番移動・`What-If` へ刷新しました。
 - **6種類のオープンソース麻雀AI＆多エンジン同時グラフ**: `Miai A / B / C / H`、`Epsilon-Prism v760`、`PxR 7M v1.2` に対応。対局中は1ワーカーのみ軽量動作し、終局後は複数モデル比較の同時カラー棒グラフと **共通悪手** を自動抽出します。
 - **5段階EV損失分類＆クリック順送り移動**: `その他不一致` / `疑問手?!` / `悪手?` / `大悪手??` / `致命的悪手????` の件数クリックで `1/3 → 2/3 → 3/3` へ順番にジャンプ。
 - **局面保存・一時停止メモ・2D What-If 編集・途中再開**: 2D卓の河（捨て牌）の直接クリック差し替え/削除＆AI再検討、途中終了からの自動再開、3言語UI（`한 / 日 / EN`）即時切替に対応。
@@ -241,7 +243,7 @@
 
 ### ④ 検討ビューア＆モバイル横画面検討UI
 - **色別同時グラフ**: 2モデル以上で解析した手順では、手牌の上と鳴き・立直比較枠にモデル別カラー棒グラフ（`A` 空色・`B` 紫・`C` 緑・`H` 金・`Prism` ピンク・`PxR` オレンジ）を並列表示します。
-- **刷新モバイル横画面検討UI（`v1.0.5`）**: 右側専用パネルにAI推奨候補をすっきりした水平バーで表示。ナビゲーションも **`前局 / 前の違い / <（自分の前番） / >（自分の次番） / 次の違い / 次局`** に整理し、上部 **`What-If`** から即座に局面編集へ移れます。
+- **刷新モバイル横画面検討UI（`v1.0.6`）**: 右側専用パネルにAI推奨候補をすっきりした水平バーで表示。ナビゲーションも **`前局 / 前の違い / <（自分の前番） / >（自分の次番） / 次の違い / 次局`** に整理し、上部 **`What-If`** から即座に局面編集へ移れます。
 - **下部タイムラインスクラブ＆5段階ミス順送り**: 5段階カラーのタイムラインをドラッグ/スワイプで連続移動し、ミスチップクリックで `1/N → 2/N` と順番に巡回できます。
 
 ### ⑤ 弱点レポート・推定段位＆オフライン優先ランキング（`弱点` タブ）
@@ -265,7 +267,7 @@
 - 保存局面をキーワード・タグ・メモ有無・モデル別で絞り込んで復習・クイズ化できます。
 - **`What-If` 2D局面編集**:
   - **2D卓の河（捨て牌）直接クリック編集**: 左側2D卓上の4家の河をクリックすると黄色枠でハイライトされ、順番・立直宣言牌（横向き）・ツモ切り属性を保ったままその場で差し替え、または `削除` / `Delete` / `Backspace` で1枚削除できます。
-  - 手牌・手番（14枚/13枚）、局・ドラ・4家点数、立直・副露を自由に変更して **`AI再検討`**・**`編集版を保存`**・**`続きから打つ`** が可能です。
+  - 手牌・手番（14枚/13枚）、局・ドラ・4家点数、立直・副露を自由に変更して **`AI再検討`**・**`編集版を保存`**・**`この局面から打つ`** が可能です。
 - **`設定・ライセンス` タブ**: 全対局履歴・局面ノート・弱点/クイズデータを **JSONバックアップとして書き出し／マージ読み込み** できます。
 
 ---
@@ -296,7 +298,7 @@
 
 - **100% オフライン優先（Offline-First）**: 麻雀ルール・AI推論（WebGPU/WASM）・対局履歴・メモ・弱点分析・推定段位・復習クイズはすべて端末内（IndexedDB + OPFS）で完結します。
 - **最小通信ポリシー**: 対局中の外部通信は **0件** です。ユーザーが明示的に **`ランキング登録 / 更新`** を押した瞬間のみ Supabase ランキングへ短時間接続し（ニックネーム・集計値・匿名端末ハッシュのみ送信、牌譜や個人情報は一切送信しません）、Androidアプリの更新確認では GitHub Releases のバージョン情報のみ参照します。
-- **Android APK（`v1.0.5`）**: [GitHub Releases (`v1.0.5`)](https://github.com/mentangping9-bit/miai-trainer/releases/tag/v1.0.5) の `miai-trainer-v1.0.5-android.apk`には `Miai A/B/C` モデルが同梱されており、インストール直後からオフライン動作＆アプリ内更新チェックに対応しています。
+- **Android APK（`v1.0.6`）**: [GitHub Releases (`v1.0.6`)](https://github.com/mentangping9-bit/miai-trainer/releases/tag/v1.0.6) の `miai-trainer-v1.0.6-android.apk`には `Miai A/B/C` モデルが同梱されており、インストール直後からオフライン動作＆アプリ内更新チェックに対応しています。
 - **PWAインストール＆ローカル起動**: Chrome/Edge「アプリをインストール」・Safari「ホーム画面に追加」に対応。本リポジトリはビルド済み静的リリースのためクローン後そのまま起動できます。
   ```bash
   git clone https://github.com/mentangping9-bit/miai-trainer.git
@@ -314,14 +316,15 @@
 
 ## 1. Overview & Key Features
 
-**MIAI Trainer** is a **100% on-device, offline-first, free 4-player Riichi Mahjong (Aka-ari) AI trainer, weakness analyzer, and review app** available both in the browser and as a **standalone Android APK (`v1.0.5`)**.  
+**MIAI Trainer** is a **100% on-device, offline-first, free 4-player Riichi Mahjong (Aka-ari) AI trainer, weakness analyzer, and review app** available both in the browser and as a **standalone Android APK (`v1.0.6`)**.  
 Matches, AI inference (WebGPU/WASM), expected-tier estimation, weakness analytics, and review quizzes all run **100% locally offline**. The Android APK bundles `Miai A/B/C` directly inside the app so you can play immediately even in airplane mode.
 
 - **🆕 Challenge Mode · Expected Tier (Mahjong Soul / Tenhou) & Offline-First Global Ranking**: Play fair Hanchan matches on `Miai C` with live AI locked `OFF` to estimate your cross-platform tier. Games 1–9 show an immediate provisional (`Uncertain`) tier; completing **10+ Hanchan** unlocks **Global Top 50 Ranking** submission (internet is used *only* at the moment you click Submit/Refresh).
-- **Five skill bars** score calls, push/fold, riichi and tenpai decisions, tile efficiency, and hand building from 0 to 100. Longer bars indicate stronger skills. Each bar shows estimated Mahjong Soul and Tenhou ranks.
+- **Five axes on a radar chart** score calls, push/fold, riichi and tenpai decisions, tile efficiency, and hand building from 0 to 100. Stronger skills extend farther from the center. Each axis shows estimated Mahjong Soul and Tenhou ranks.
+- **Play from here** starts a new match from the selected position. **Back to match** returns to the original game. Go back during loading to cancel and stay on the current screen.
 - **Single-game estimates** appear in the final settlement and match report alongside a luck score. This release also fixes a display error that showed two red fives in a kan.
 - **🆕 Blunder (`-0.6pt↑`) & Saved-Position Offline Review Quiz**: Replay your own major blunders or bookmarked (`★`) spots on an interactive mahjong table without AI hints — discard, riichi, call, or pass for instant grading (`Perfect / Acceptable / Wrong`), AI recommendation bars, EV comparison, and mastery tracking.
-- **🆕 Android App (`v1.0.5` APK) & Overhauled Mobile Landscape Review UI**: Landscape-first Android experience (portrait switchable), bundled offline `Miai A/B/C`, in-app update notifications, clean right-hand horizontal AI recommendation bars in landscape review, `Prev Diff / Next Diff`, `< >` turn jumping, and `What-If` editor shortcut.
+- **🆕 Android App (`v1.0.6` APK) & Overhauled Mobile Landscape Review UI**: Landscape-first Android experience (portrait switchable), bundled offline `Miai A/B/C`, in-app update notifications, clean right-hand horizontal AI recommendation bars in landscape review, `Prev Diff / Next Diff`, `< >` turn jumping, and `What-If` editor shortcut.
 - **6 Open-Source Mahjong AI Models & Multi-Engine Graphs**: Supports `Miai A / B / C / H`, `Epsilon-Prism v760`, and `PxR 7M v1.2` with lightweight single-worker runtime, simultaneous color-coded comparison bars, and automatic **Consensus Blunders**.
 - **5-Tier EV-Loss Breakdown & Click-to-Cycle**: `Minor Diff` / `Inaccuracy?!` / `Mistake?` / `Blunder??` / `Critical????` counters cycle directly (`1/3 → 2/3 → 3/3`) on click.
 - **Bookmarks, Paused Memos, 2D What-If Position Editor & Interrupted Match Resume**: Direct click-to-replace/delete river editing, instant AI reanalysis, automatic local resume, and zero-reload `KO / JA / EN` switching.
@@ -370,7 +373,7 @@ Matches, AI inference (WebGPU/WASM), expected-tier estimation, weakness analytic
 
 ### 4) Review Viewer & Overhauled Mobile Landscape Review UI
 - **Simultaneous Color-Coded Bars**: Side-by-side color bars per engine (`A` Sky · `B` Violet · `C` Emerald · `H` Gold · `Prism` Pink · `PxR` Orange) above hand tiles and call/riichi boxes.
-- **Mobile Landscape Review (`v1.0.5`)**: Clean right-hand horizontal AI recommendation panel, streamlined navigation (`Prev Round / Prev Diff / < / > / Next Diff / Next Round`), and top-bar **`What-If`** button.
+- **Mobile Landscape Review (`v1.0.6`)**: Clean right-hand horizontal AI recommendation panel, streamlined navigation (`Prev Round / Prev Diff / < / > / Next Diff / Next Round`), and top-bar **`What-If`** button.
 - **Timeline Scrubber & 5-Tier Cycling**: Drag/swipe the bottom EV timeline for smooth continuous scrubbing, or click any 5-tier chip to cycle (`1/N → 2/N`).
 
 ### 5) Weakness Report · Expected Tier & Offline-First Ranking (`Weakness` Tab)
@@ -392,7 +395,7 @@ Matches, AI inference (WebGPU/WASM), expected-tier estimation, weakness analytic
 
 ### 7) Position Notebook & 2D What-If Editor (`Notebook` Tab / `What-If`)
 - Search and filter saved spots by text, tags, memo status, or model — or launch them straight into Review Quiz.
-- **`What-If` 2D Position Editor**: Click any discard tile directly inside any player's 2D river to replace in place (preserving river order, Riichi sideways flag, and tsumogiri) or delete via `Delete` / `Backspace`, edit hands/scores/dora/melds/riichi, then **`Reanalyze`**, **`Save Edit`**, or **`Play On`**.
+- **`What-If` 2D Position Editor**: Click any discard tile directly inside any player's 2D river to replace in place (preserving river order, Riichi sideways flag, and tsumogiri) or delete via `Delete` / `Backspace`, edit hands/scores/dora/melds/riichi, then **`Reanalyze`**, **`Save Edit`**, or **`Play from here`**.
 - **Backup & Restore (`Settings`)**: Export/import all saved matches, bookmarks, memos, and analytics as a local JSON backup.
 
 ---
@@ -425,7 +428,7 @@ Matches, AI inference (WebGPU/WASM), expected-tier estimation, weakness analytic
 
 - **100% Offline-First Design**: Game rules, AI inference (WebGPU/WASM), history, memos, weakness analytics, tier estimation, and review quizzes execute strictly on-device (IndexedDB + OPFS).
 - **Minimal Opt-In Network Policy**: **Zero external network requests** occur during gameplay or offline training. Only explicit **`Submit / Refresh Ranking`** taps briefly contact Supabase (sending solely your nickname, aggregate Challenge stats, and an anonymous device token hash — never game logs or personal info), and the Android in-app updater only fetches GitHub Releases metadata.
-- **Android APK (`v1.0.5`)**: Download `miai-trainer-v1.0.5-android.apk` from [GitHub Releases (`v1.0.5`)](https://github.com/mentangping9-bit/miai-trainer/releases/tag/v1.0.5) — bundles `Miai A/B/C` offline out of the box and notifies you inside the app whenever a newer release ships.
+- **Android APK (`v1.0.6`)**: Download `miai-trainer-v1.0.6-android.apk` from [GitHub Releases (`v1.0.6`)](https://github.com/mentangping9-bit/miai-trainer/releases/tag/v1.0.6) — bundles `Miai A/B/C` offline out of the box and notifies you inside the app whenever a newer release ships.
 - **PWA Install & Self-Host**: Installable via Chrome/Edge ("Install App") or Safari ("Add to Home Screen"), or serve this prebuilt static release locally:
   ```bash
   git clone https://github.com/mentangping9-bit/miai-trainer.git
