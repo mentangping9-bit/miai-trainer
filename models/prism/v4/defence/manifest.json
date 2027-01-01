@@ -1,0 +1,280 @@
+{
+  "architecture": "epsilon-prism-v4",
+  "inputSchema": "b65c2bd1c1cd7181",
+  "shape": {
+    "networks": 3,
+    "depth": 2,
+    "ffn": 512,
+    "candidate": 1536,
+    "product": 256,
+    "river": 48
+  },
+  "reward": {
+    "unit": "TENHOU_PT",
+    "scale": 135.0,
+    "ranks": [
+      90.0,
+      45.0,
+      0.0,
+      -135.0
+    ]
+  },
+  "variant": "defence",
+  "policy": {
+    "version": 55
+  },
+  "rankReward": [
+    90.0,
+    45.0,
+    0.0,
+    -135.0
+  ],
+  "rewardScale": 135.0,
+  "checkpointDtype": "FLOAT16",
+  "parameters": 9404472,
+  "hidden": 256,
+  "heads": 8,
+  "headWidth": 16,
+  "storage": "f16-storage",
+  "compute": "float32",
+  "file": "model.onnx",
+  "bytes": 19175297,
+  "license": "licenses/PRISM-V4-WEIGHTS-MIT.txt",
+  "inputs": {
+    "roundCat": {
+      "shape": [
+        1,
+        21
+      ],
+      "dtype": "int64"
+    },
+    "roundSc": {
+      "shape": [
+        1,
+        1
+      ],
+      "dtype": "float32"
+    },
+    "seatCat": {
+      "shape": [
+        4,
+        16
+      ],
+      "dtype": "int64"
+    },
+    "seatSc": {
+      "shape": [
+        4,
+        2
+      ],
+      "dtype": "float32"
+    },
+    "tileCat": {
+      "shape": [
+        34,
+        41
+      ],
+      "dtype": "int64"
+    },
+    "eventCat": {
+      "shape": [
+        "E",
+        12
+      ],
+      "dtype": "int64"
+    },
+    "eventSc": {
+      "shape": [
+        "E",
+        1
+      ],
+      "dtype": "float32"
+    },
+    "tokenMask": {
+      "shape": [
+        1,
+        "S"
+      ],
+      "dtype": "float32"
+    },
+    "relIdx": {
+      "shape": [
+        1,
+        39,
+        "S",
+        7
+      ],
+      "dtype": "int64"
+    },
+    "riverMap": {
+      "shape": [
+        102,
+        "E"
+      ],
+      "dtype": "float32"
+    },
+    "transCat": {
+      "shape": [
+        "T",
+        19
+      ],
+      "dtype": "int64"
+    },
+    "transSc": {
+      "shape": [
+        "T",
+        6
+      ],
+      "dtype": "float32"
+    },
+    "transCode": {
+      "shape": [
+        "T",
+        243
+      ],
+      "dtype": "int64"
+    },
+    "discardExact": {
+      "shape": [
+        "T",
+        8
+      ],
+      "dtype": "float32"
+    }
+  },
+  "dimensions": {
+    "E": "max(1, public events)",
+    "S": "39 + E",
+    "T": "transitions"
+  },
+  "output": {
+    "values": {
+      "shape": [
+        3,
+        "T"
+      ],
+      "dtype": "float32"
+    }
+  },
+  "vocab": {
+    "roundCat": [
+      5,
+      5,
+      13,
+      17,
+      17,
+      19,
+      5,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      5,
+      35,
+      2,
+      2,
+      4,
+      2
+    ],
+    "seatCat": [
+      5,
+      5,
+      5,
+      4,
+      2,
+      2,
+      2,
+      5,
+      5,
+      87,
+      2,
+      15,
+      15,
+      15,
+      15,
+      15
+    ],
+    "tileCat": [
+      5,
+      2,
+      2,
+      5,
+      5,
+      5,
+      2,
+      2,
+      4,
+      4,
+      4,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      10,
+      6,
+      8,
+      8,
+      8,
+      8,
+      8,
+      2,
+      2,
+      2,
+      2,
+      8,
+      35,
+      14,
+      4,
+      24,
+      2,
+      2,
+      129,
+      129,
+      129,
+      53,
+      53,
+      53
+    ],
+    "eventCat": [
+      8,
+      5,
+      35,
+      2,
+      2,
+      2,
+      5,
+      35,
+      5,
+      5,
+      87,
+      2
+    ],
+    "transCat": [
+      12,
+      35,
+      6,
+      35,
+      2,
+      2,
+      8,
+      10,
+      8,
+      15,
+      35,
+      14,
+      4,
+      24,
+      14,
+      12,
+      13,
+      6,
+      4
+    ]
+  }
+}

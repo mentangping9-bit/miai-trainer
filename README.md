@@ -1,11 +1,11 @@
-# MIAI Trainer — On-Device 4-Player Riichi Mahjong AI Trainer (`v1.0.8`)
+# MIAI Trainer — On-Device 4-Player Riichi Mahjong AI Trainer (`v1.0.9`)
 
 **100% 온디바이스(완전 오프라인 · 무료) 4인 리치 마작 AI 대국 · 도전 모드 예상 등급 & 랭킹 · 5축 약점 EV 리포트 · 복습 퀴즈 · 다중 엔진 복기 & 2D What-If 편집기 (Web + Android APK)**  
 **100% オンデバイス（完全オフライン対応・無料）4人麻雀AI対局・チャレンジ推定段位＆ランキング・5軸弱点EVレポート・復習クイズ・多エンジン検討＆2D What-If 編集ツール（Web + Android APK）**  
 **100% On-Device (Offline-First · Free) 4-Player Riichi Mahjong AI Match, Challenge Expected Tier & Global Ranking, 5-Axis Weakness EV Report, Offline Review Quiz, Multi-Engine Review & 2D What-If Editor (Web + Android APK)**
 
 [![Live App](https://img.shields.io/badge/Play_Now-GitHub_Pages-10B981?style=for-the-badge)](https://mentangping9-bit.github.io/miai-trainer/)
-[![Android APK v1.0.8](https://img.shields.io/badge/Android_APK-v1.0.8_Offline-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/mentangping9-bit/miai-trainer/releases/tag/v1.0.8)
+[![Android APK v1.0.9](https://img.shields.io/badge/Android_APK-v1.0.9_Offline-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/mentangping9-bit/miai-trainer/releases/tag/v1.0.9)
 [![Languages](https://img.shields.io/badge/UI-한국어_%7C_日本語_%7C_English-6366F1?style=for-the-badge)](https://mentangping9-bit.github.io/miai-trainer/?lang=ja)
 [![Inference](https://img.shields.io/badge/AI-100%25_Local_WebGPU_%2F_WASM-0EA5E9?style=for-the-badge)](#architecture-offline-privacy)
 
@@ -13,7 +13,7 @@
 > 🇰🇷 한국어 웹: [https://mentangping9-bit.github.io/miai-trainer/?lang=ko](https://mentangping9-bit.github.io/miai-trainer/?lang=ko)  
 > 🇯🇵 日本語 Web: [https://mentangping9-bit.github.io/miai-trainer/?lang=ja](https://mentangping9-bit.github.io/miai-trainer/?lang=ja)  
 > 🇺🇸 English Web: [https://mentangping9-bit.github.io/miai-trainer/?lang=en](https://mentangping9-bit.github.io/miai-trainer/?lang=en)  
-> 🤖 Android APK (`v1.0.8` · Miai A/B/C 내장 완전 오프라인): [miai-trainer-v1.0.8-android.apk](https://github.com/mentangping9-bit/miai-trainer/releases/download/v1.0.8/miai-trainer-v1.0.8-android.apk)
+> 🤖 Android APK (`v1.0.9` · Miai A/B/C 내장 완전 오프라인): [miai-trainer-v1.0.9-android.apk](https://github.com/mentangping9-bit/miai-trainer/releases/download/v1.0.9/miai-trainer-v1.0.9-android.apk)
 
 **문서 이동 / ガイド / Jump to Guide:** [🇰🇷 한국어 사용 설명서](#korean-guide) · [🇯🇵 日本語ガイド](#japanese-guide) · [🇺🇸 English User Guide](#english-guide) · [📜 라이선스 및 출처 / ライセンス / Licenses](#licenses-credits)
 
@@ -56,18 +56,18 @@
 
 ## 1. 소개 & 핵심 특징
 
-**MIAI Trainer**는 별도 서버나 이용료 없이 PC·모바일 브라우저 및 **Android 앱(`v1.0.8` APK)**에서 실행되는 **4인 리치 마작(아카아리) AI 훈련 · 복기 · 약점 분석 앱**입니다.  
+**MIAI Trainer**는 별도 서버나 이용료 없이 PC·모바일 브라우저 및 **Android 앱(`v1.0.9` APK)**에서 실행되는 **4인 리치 마작(아카아리) AI 훈련 · 복기 · 약점 분석 앱**입니다.  
 모든 대국, AI 추론(WebGPU/WASM), 예상 등급 계산, 약점 리포트, 복습 퀴즈가 사용자 기기 내부에서 **100% 오프라인으로 동작**하며, Android APK에는 기본 `Miai A/B/C` 모델이 내장되어 설치 직후 비행기 모드에서도 바로 플레이할 수 있습니다.
 
-- **🆕 도전 모드 & 공식 예상 등급(작혼·천봉) + 오프라인 우선 글로벌 랭킹**: 실시간 AI 표시를 끈 공정한 반장전(`Miai C` 기준) 결과로 작혼·천봉 예상 등급을 자동 추정합니다. 1~9반장은 `불확실` 안내와 함께 즉시 등급을 보여주며, **10반장 이상**부터 글로벌 Top 50 랭킹에 등록할 수 있습니다. (인터넷은 랭킹 등록·조회 버튼을 누를 때만 잠깐 사용)
-- **v1.0.8 변경점** — Android에서 Miai는 WASM CPU로 실행됩니다. 웹에서 WebGPU 장치 연결이 끊기면 CPU로 전환해 같은 수를 자동으로 다시 분석합니다. 2335에서 4를 치할 때 후보는 왼쪽부터 23 → 35로 표시됩니다. 타가가 더 높은 우선순위의 행동을 선택하면 즉시 실행합니다(론 > 깡 = 퐁 > 치). 약점 분석 5개 축의 분류 기준도 개선해 조패와 수비를 더 정확히 구분합니다.
+- **🆕 도전 모드 & 공식 예상 등급(작혼·천봉) + 오프라인 우선 글로벌 랭킹**: 실시간 AI 표시를 끈 공정한 반장전 결과로 작혼·천봉 예상 등급을 자동 추정합니다. 1~9반장은 `불확실` 안내와 함께 즉시 등급을 보여주며, **10반장 이상**부터 글로벌 Top 50 랭킹에 등록할 수 있습니다. (인터넷은 랭킹 등록·조회 버튼을 누를 때만 잠깐 사용)
+- **v1.0.9 변경점** — 도전 모드에서 Miai C(기본), Prism 4.0 밸런스·어택·디펜스, Prism v760 중 하나를 선택합니다. 완료한 반장전은 모델별 평가를 사용해 예상 등급과 글로벌 랭킹에 합산합니다.
 - **오각형 5축 방사형 실력 레이더 그래프**는 후로 판단, 공수 판단, 리치 판단, 패효율, 조패·타점을 0~100점으로 보여 줍니다. 잘할수록 꼭짓점이 바깥으로 뻗으며 각 축에 작혼·천봉 예상 등급을 표시합니다.
 - **이 장면부터 이어 치기**는 복기·편집기·국면 노트에서 새 대국을 시작합니다. **대국 복귀**는 기존 대국으로 돌아갑니다. 불러오는 동안 뒤로 가거나 취소를 누르면 원래 화면에 남습니다.
 - **단판 분석**은 대국 종료 정산 창과 대국 리포트에 이번 판 추정 수준과 운 수치를 표시합니다. 깡 부로에서 적도라(적5)가 두 장으로 보이던 오류도 수정했습니다.
 - **🆕 내 악수(`-0.6pt↑`) & 저장 국면 오프라인 복습 퀴즈**: 대국 중 범한 큰 악수나 `★`로 저장해 둔 국면을 실제 마작 보드에서 직접 타패·후로·리치로 다시 풀어보며 즉시 채점(`정답 / 허용 / 오답`), AI 추천 바·EV 손실 비교, 숙달도 관리를 할 수 있습니다.
-- **🆕 약점 리포트 도전/일반 분리 · 일괄 넣기(Undo) · 복기 AI 토글 · 후로 직후 타패 하이라이트 (`v1.0.8`)**: 약점 리포트를 **`도전 모드` / `일반 모드`**로 완전 분리해 독립 레이더·EV·악수 목록을 제공하며, 미포함 완료 대국 일괄 넣기와 무손실 **되돌리기(Undo)**를 지원합니다. 복기 중 **`AI: ON/OFF`**(단축키 `A`)로 스포일러 없는 블라인드 복기, **치·퐁·깡 후로패 클릭 시 직후 타패 하이라이트**, 기록 탭 **`전체 / 완료 / 미완료` 필터 및 미완료 대국 일괄 삭제**를 추가했습니다.
-- **🆕 Android 전용 앱 (`v1.0.8` APK) & 모바일 가로 UI 개편**: 기본 가로 모드(세로 전환 가능), `Miai A/B/C` 오프라인 내장, 앱 내 새 버전 자동 업데이트 확인, 모바일 가로 복기 우측 수평 타패 추천도 바, `이전 차이 / 다음 차이`, `< >` 내 턴 이동, `What-If` 직관 UI를 제공합니다.
-- **총 6개 오픈소스 마작 AI 모델 & 다중 엔진 동시 그래프**: `Miai A / B / C / H`, `Epsilon-Prism v760`, `PxR 7M v1.2` 지원. 실전 대국에는 1개 워커만 가볍게 띄우고, 대국 후 복기에서는 여러 모델을 비교해 색상별 동시 그래프와 **공통 악수**를 자동 추출합니다.
+- **🆕 약점 리포트 도전/일반 분리 · 일괄 넣기(Undo) · 복기 AI 토글 · 후로 직후 타패 하이라이트 (`v1.0.9`)**: 약점 리포트를 **`도전 모드` / `일반 모드`**로 완전 분리해 독립 레이더·EV·악수 목록을 제공하며, 미포함 완료 대국 일괄 넣기와 무손실 **되돌리기(Undo)**를 지원합니다. 복기 중 **`AI: ON/OFF`**(단축키 `A`)로 스포일러 없는 블라인드 복기, **치·퐁·깡 후로패 클릭 시 직후 타패 하이라이트**, 기록 탭 **`전체 / 완료 / 미완료` 필터 및 미완료 대국 일괄 삭제**를 추가했습니다.
+- **🆕 Android 전용 앱 (`v1.0.9` APK) & 모바일 가로 UI 개편**: 기본 가로 모드(세로 전환 가능), `Miai A/B/C` 오프라인 내장, 앱 내 새 버전 자동 업데이트 확인, 모바일 가로 복기 우측 수평 타패 추천도 바, `이전 차이 / 다음 차이`, `< >` 내 턴 이동, `What-If` 직관 UI를 제공합니다.
+- **총 9개 오픈소스 마작 AI 모델 & 다중 엔진 동시 그래프**: `Miai A / B / C / H`, `Epsilon-Prism 4.0 (Balance / Attack / Defence)` · `Epsilon-Prism v760`, `PxR 7M v1.2` 지원. 실전 대국에는 1개 워커만 가볍게 띄우고, 대국 후 복기에서는 여러 모델을 비교해 색상별 동시 그래프와 **공통 악수**를 자동 추출합니다.
 - **5단계 EV 실수 분류 & 클릭 순환 이동**: `기타 불일치` / `부정확?!` / `실수?` / `대실수??` / `치명적 실수????` 카운트를 클릭할 때마다 `1/3 → 2/3 → 3/3` 순으로 자동 점프합니다.
 - **국면 북마크 · 학습 메모 · 2D What-If 국면 편집기 · 중단 대국 이어 치기**: 2D 보드 강(버림패) 직접 클릭 교체/삭제 후 AI 재분석 및 이어 치기, 중단 대국 자동 이어 치기, 3개 국어(`한 / 日 / EN`) 즉시 전환을 지원합니다.
 
@@ -79,12 +79,15 @@
 | --- | --- | --- | --- |
 | **Miai A** | 탑 우선 공격형 (`순위점 +45 / 0 / -15 / -30`) | 고유 EV (`pt`) | `49.1 MB` (`A·B·C` 공유 · Android APK 기본 내장) |
 | **Miai B** | 공수 균형 표준형 (`순위점 +45 / +15 / -15 / -45`) | 고유 EV (`pt`) | `A·B·C` 공유 (`0 MB` 추가) |
-| **Miai C** | 라스 회피 수비형 (`순위점 +30 / +15 / 0 / -45`) · **도전 모드 공식 기준** | 고유 EV (`pt`) | `A·B·C` 공유 (`0 MB` 추가) |
+| **Miai C** | 라스 회피 수비형 (`순위점 +30 / +15 / 0 / -45`) · **도전 모드 기본 모델** | 고유 EV (`pt`) | `A·B·C` 공유 (`0 MB` 추가) |
 | **Miai H** | 별도 가중치 라스 회피 특화 (`순위점 +30 / +15 / 0 / -45`) | 고유 EV (`pt`) | `49.1 MB` (`H` 선택 시 지연 로드) |
+| **Epsilon-Prism 4.0 밸런스** | FP16 경량 ONNX · MIT · 순위점 `+45/+15/-15/-45` | EV (×54 → pt) | `19.2 MB` |
+| **Epsilon-Prism 4.0 어택** | FP16 경량 ONNX · MIT · 순위점 `+45/+5/-15/-35` | EV (×48 → pt) | `19.2 MB` |
+| **Epsilon-Prism 4.0 디펜스** | FP16 경량 ONNX · MIT · 순위점 `+30/+15/0/-45` | EV (×45 → pt) | `19.2 MB` |
 | **Epsilon-Prism v760** | 경량 FP32 ONNX 모델 | **Miai C/H 기준 환산 EV (`×45` 환산)** | `6.8 MB` (+ ONNX 런타임 WASM `27.4 MB` 최초 1회) |
 | **PxR 7M v1.2** | 정책 전용 ONNX + Rust WASM | 미지원 (`—`, 일치율·악수율 중심) | `22.2 MB` (ONNX 런타임 공유) |
 
-> **EV 손실(`pt`) 참고**: Miai 4인 공식 `pt`는 순위점(예: Miai C/H `[+30, +15, 0, -45]`) + 소지점 `(점수 - 25,000) / 10,000` 기준입니다. Epsilon-Prism은 원본 천봉 보상(`[+2/3, +1/3, 0, -1]`)에 `×45`를 곱해 Miai C/H 순위 보상과 정확히 일치시켰습니다.  
+> **EV 손실(`pt`) 참고**: Miai 4인 공식 `pt`는 순위점(예: Miai C/H `[+30, +15, 0, -45]`) + 소지점 `(점수 - 25,000) / 10,000` 기준입니다. Epsilon-Prism v760은 원본 천봉 보상(`[+2/3, +1/3, 0, -1]`)에 `×45`를 곱해 Miai C/H 순위 보상과 정확히 일치시켰습니다.  
 > **5단계 EV 손실 분류 (클릭 시 1번째 → 2번째 → 3번째 순환 이동)**:  
 > `기타 불일치` (`-0.01~0.1`) · `부정확?!` (`-0.1~0.3`) · `실수?` (`-0.3~0.6`) · `대실수??` (`-0.6~1.0`) · `치명적 실수????` (`-1.0↑`)
 
@@ -94,8 +97,8 @@
 
 ### ① 대국 시작 & 도전 모드 (`대국` 탭 · 로비)
 1. **일반 대국 vs 도전 모드 선택**:
-   - **일반 대국**: `동풍전` / `반장전`, `서입 허용`, 6개 AI 모델 자유 조합, 3단계 실시간 AI(`OFF / 직후 / 상시`), 무르기, 위험도 등을 자유롭게 설정해 연습합니다.
-   - **도전 모드 · 공식 티어 측정**: `Miai C` 반장전으로 고정되며 **실시간 AI(`OFF`) · 위험도 · 현물 · 무르기 · 대국 중 중간 복기**가 잠깁니다(단, **작혼 기본 어시스트**와 **국 종료 정산 직후 바로 복기**는 허용). 완료한 도전 반장 성적이 공식 예상 등급과 랭킹에 집계됩니다.
+   - **일반 대국**: `동풍전` / `반장전`, `서입 허용`, 9개 AI 모델 자유 조합, 3단계 실시간 AI(`OFF / 직후 / 상시`), 무르기, 위험도 등을 자유롭게 설정해 연습합니다.
+   - **도전 모드 · 공식 티어 측정**: 선택한 AI와 반장전으로 고정되며 **실시간 AI(`OFF`) · 위험도 · 현물 · 무르기 · 대국 중 중간 복기**가 잠깁니다(단, **작혼 기본 어시스트**와 **국 종료 정산 직후 바로 복기**는 허용). 완료한 도전 반장 성적이 공식 예상 등급과 랭킹에 집계됩니다.
 2. **화면 방향 & 조작 편의 설정**:
    - **화면 방향**: Android 앱은 **가로 모드 기본**(로비에서 세로 전환 가능), 모바일 웹은 세로 기본(가로 전환 가능).
    - **타패 방식 & AI 속도**: `2탭(추천)` / `1탭` / `위로 스와이프` 및 AI 타패 속도(`빠름 / 보통 / 느림 0.8초`).
@@ -111,11 +114,11 @@
 ### ③ 대국 종료 · 5단계 실수 카운팅 · 다중 모델 결과표 (`대국 리포트`)
 1. 대국이 끝나면 **5단계 EV 실수 개수(`기타 불일치 / 부정확?! / 실수? / 대실수?? / 치명적 실수????`)**가 바로 집계되며, 원하는 단계를 클릭해 첫 번째 지점으로 즉시 이동합니다.
 2. 대국 종료 시 **「이 대국을 약점 리포트에 반영」** 토글로 약점 통계와 복습 퀴즈 풀에 바로 포함할 수 있습니다.
-3. 하단 **「복기할 모델 선택」**에서 비교할 모델(`핵심 3종`, `전체 6종` 등)을 고르면 순차 분석 후 **모델별 결과표**와 모든 모델이 공통으로 배제한 **공통 악수**를 추출합니다.
+3. 하단 **「복기할 모델 선택」**에서 비교할 모델(`핵심 3종`, `전체 9종` 등)을 고르면 순차 분석 후 **모델별 결과표**와 모든 모델이 공통으로 배제한 **공통 악수**를 추출합니다.
 
 ### ④ 복기 뷰어 & 모바일 가로 복기 UI
 - **색상별 동시 그래프**: 2개 이상 엔진으로 분석한 수순에서는 엔진별 고유 색상 막대(`A` 하늘 · `B` 보라 · `C` 초록 · `H` 금색 · `Prism` 분홍 · `PxR` 주황)를 손패 위와 후로/리치 바에 나란히 표시합니다.
-- **개편된 모바일 가로 복기 UI (`v1.0.8`)**: 우측 전용 패널에 AI 추천 후보가 깔끔한 수평 막대로 표시되며, 하단 컨트롤이 **`이전 국 / 이전 차이 / < (내 이전 턴) / > (내 다음 턴) / 다음 차이 / 다음 국`**으로 정리되었습니다.
+- **개편된 모바일 가로 복기 UI (`v1.0.9`)**: 우측 전용 패널에 AI 추천 후보가 깔끔한 수평 막대로 표시되며, 하단 컨트롤이 **`이전 국 / 이전 차이 / < (내 이전 턴) / > (내 다음 턴) / 다음 차이 / 다음 국`**으로 정리되었습니다.
 - **타임라인 드르륵 스크러버 & 5단계 실수 순환**: 하단 EV 타임라인을 마우스 드래그 또는 터치 스와이프로 연속 이동하고, 5단계 실수 칩 클릭으로 `1/N → 2/N` 순환 이동합니다. 상단 **`What-If`** 버튼으로 현재 국면을 즉시 편집·재분석할 수 있습니다.
 
 ### ⑤ 약점 리포트 · 예상 등급 & 오프라인 우선 글로벌 랭킹 (`약점` 탭)
@@ -170,7 +173,7 @@
 
 - **100% 오프라인 우선(Offline-First) 설계**: 모든 게임 규칙, AI 추론(WebGPU/WASM), 패보·메모·약점 분석·예상 등급 계산·복습 퀴즈가 사용자 기기 내부(IndexedDB + OPFS)에서만 실행됩니다.
 - **최소 온라인 통신 원칙**: 대국 중에는 외부 네트워크 요청이 **0건**입니다. 예외적으로 사용자가 직접 **`랭킹 등록 / 새로고침`**을 누를 때만 Supabase 랭킹 서버와 잠깐 통신하며(닉네임, 집계 지표, 익명 기기 토큰 해시만 전송 · 패보/개인정보 미전송), Android 앱에서 새 버전 확인 시 GitHub Releases 메타데이터만 조회합니다.
-- **Android APK 설치 (`v1.0.8`)**: [GitHub Releases (`v1.0.8`)](https://github.com/mentangping9-bit/miai-trainer/releases/tag/v1.0.8)에서 `miai-trainer-v1.0.8-android.apk`를 내려받아 설치하면 `Miai A/B/C` 모델이 기본 내장되어 오프라인으로 바로 플레이할 수 있으며, 이후 새 버전 출시 시 앱 내 업데이트 알림과 패치 노트를 확인할 수 있습니다.
+- **Android APK 설치 (`v1.0.9`)**: [GitHub Releases (`v1.0.9`)](https://github.com/mentangping9-bit/miai-trainer/releases/tag/v1.0.9)에서 `miai-trainer-v1.0.9-android.apk`를 내려받아 설치하면 `Miai A/B/C` 모델이 기본 내장되어 오프라인으로 바로 플레이할 수 있으며, 이후 새 버전 출시 시 앱 내 업데이트 알림과 패치 노트를 확인할 수 있습니다.
 - **PWA 앱 설치 & 로컬 실행**: Chrome/Edge "앱 설치" 또는 Safari "홈 화면에 추가"를 지원하며, 이 저장소는 빌드된 정적 배포본이므로 클론 후 아무 정적 HTTP 서버로 바로 실행할 수 있습니다.
   ```bash
   git clone https://github.com/mentangping9-bit/miai-trainer.git
@@ -188,18 +191,18 @@
 
 ## 1. 概要・主な特徴
 
-**MIAI Trainer** は、サーバーや利用料不要でPC・スマホのブラウザおよび **Androidアプリ（`v1.0.8` APK）** から動かせる **4人リーチ麻雀（赤あり）AI練習・検討・弱点分析アプリ** です。  
+**MIAI Trainer** は、サーバーや利用料不要でPC・スマホのブラウザおよび **Androidアプリ（`v1.0.9` APK）** から動かせる **4人リーチ麻雀（赤あり）AI練習・検討・弱点分析アプリ** です。  
 対局・AI推論（WebGPU/WASM）・推定段位計算・弱点レポート・復習クイズのすべてが端末内で **100% オフライン動作** し、Android APKには基本モデル `Miai A/B/C` が同梱されているためインストール直後から機内モードでも遊べます。
 
-- **🆕 チャレンジモード＆公式推定段位（雀魂・天鳳）＋オフライン優先ランキング**: リアルタイムAI表示をロックした公正な半荘戦（`Miai C` 基準）から、雀魂・天鳳の推定段位を算出します。1〜9半荘は「不確実」表記付きで即時表示され、**10半荘以上**でグローバルTop 50ランキング登録が解放されます（通信はランキング登録・更新ボタンを押した瞬間のみ）。
-- **v1.0.8 の変更点** — Android では Miai が WASM（CPU）で動作します。ブラウザで WebGPU デバイスが失われると、CPU に切り替えて同じ局面を自動で再検討します。2335 から 4 をチーする候補は左から 23 → 35 の順です。他家が優先度の高い行動を選ぶと、入力を待たずに処理します（ロン > カン = ポン > チー）。弱点分析の全5項目を見直し、手作りと守備の判断をより正確に区別します。
+- **🆕 チャレンジモード＆公式推定段位（雀魂・天鳳）＋オフライン優先ランキング**: リアルタイムAI表示をロックした公正な半荘戦から、雀魂・天鳳の推定段位を算出します。1〜9半荘は「不確実」表記付きで即時表示され、**10半荘以上**でグローバルTop 50ランキング登録が解放されます（通信はランキング登録・更新ボタンを押した瞬間のみ）。
+- **v1.0.9 の変更点** — チャレンジでは Miai C（初期設定）、Prism 4.0 のバランス / アタック / ディフェンス、Prism v760 から選べます。完走した半荘は各モデルの評価を使い、推定段位とグローバルランキングにまとめて集計します。
 - **五角形の実力レーダーチャート**で鳴き判断、押し引き、立直判断、牌効率、手作り・打点を0〜100点で表示します。得意な項目ほど外側に広がり、各項目で雀魂・天鳳の推定段位を確認できます。
 - **この局面から打つ**で新しい対局を開始し、**対局に戻る**で元の対局に復帰します。読み込み中に戻る操作をするとキャンセルされ、元の画面に残ります。
 - **対局終了時の精算画面と対局レポート**に、その対局の推定段位と運指数を表示します。槓の際に赤ドラ（赤5）が2枚表示される不具合も修正しました。
 - **🆕 自分の悪手（`-0.6pt↑`）＆保存局面のオフライン復習クイズ**: 対局でやらかした大悪手や `★` 保存した局面を、実戦と同じ麻雀卓上で実際に打牌・鳴き・立直して解き直せます。即時採点（`正解 / 許容 / 不正解`）・AI推奨バー＆EV損失比較・習熟度管理に対応。
-- **🆕 弱点レポート分離・一括追加(Undo)・検討AIトグル・副露直後の打牌強調（`v1.0.8`）**: 弱点レポートを **`チャレンジ` / `通常`** モード別に完全分離し、完了対局の一括追加＆安全な **元に戻す（Undo）** に対応。検討時の **`AI: ON/OFF`**（ショートカット `A`）によるブラインド検討、**チー・ポン・カン副露クリックで直後の打牌をハイライト**、履歴タブの **`すべて / 完了 / 未完了` フィルタ＆未完了対局の一括削除** を追加しました。
-- **🆕 Androidアプリ（`v1.0.8` APK）＆モバイル横画面検討UI刷新**: Androidアプリは横画面デフォルト（縦画面切替可）・`Miai A/B/C` 同梱オフライン動作・アプリ内アップデート通知に対応。モバイル横画面の検討UIも右側水平推奨バー・`前の違い / 次の違い`・`< >` 自番移動・`What-If` へ刷新しました。
-- **6種類のオープンソース麻雀AI＆多エンジン同時グラフ**: `Miai A / B / C / H`、`Epsilon-Prism v760`、`PxR 7M v1.2` に対応。対局中は1ワーカーのみ軽量動作し、終局後は複数モデル比較の同時カラー棒グラフと **共通悪手** を自動抽出します。
+- **🆕 弱点レポート分離・一括追加(Undo)・検討AIトグル・副露直後の打牌強調（`v1.0.9`）**: 弱点レポートを **`チャレンジ` / `通常`** モード別に完全分離し、完了対局の一括追加＆安全な **元に戻す（Undo）** に対応。検討時の **`AI: ON/OFF`**（ショートカット `A`）によるブラインド検討、**チー・ポン・カン副露クリックで直後の打牌をハイライト**、履歴タブの **`すべて / 完了 / 未完了` フィルタ＆未完了対局の一括削除** を追加しました。
+- **🆕 Androidアプリ（`v1.0.9` APK）＆モバイル横画面検討UI刷新**: Androidアプリは横画面デフォルト（縦画面切替可）・`Miai A/B/C` 同梱オフライン動作・アプリ内アップデート通知に対応。モバイル横画面の検討UIも右側水平推奨バー・`前の違い / 次の違い`・`< >` 自番移動・`What-If` へ刷新しました。
+- **9種類のオープンソース麻雀AI＆多エンジン同時グラフ**: `Miai A / B / C / H`、`Epsilon-Prism 4.0 (Balance / Attack / Defence)` · `Epsilon-Prism v760`、`PxR 7M v1.2` に対応。対局中は1ワーカーのみ軽量動作し、終局後は複数モデル比較の同時カラー棒グラフと **共通悪手** を自動抽出します。
 - **5段階EV損失分類＆クリック順送り移動**: `その他不一致` / `疑問手?!` / `悪手?` / `大悪手??` / `致命的悪手????` の件数クリックで `1/3 → 2/3 → 3/3` へ順番にジャンプ。
 - **局面保存・一時停止メモ・2D What-If 編集・途中再開**: 2D卓の河（捨て牌）の直接クリック差し替え/削除＆AI再検討、途中終了からの自動再開、3言語UI（`한 / 日 / EN`）即時切替に対応。
 
@@ -211,12 +214,15 @@
 | --- | --- | --- | --- |
 | **Miai A** | トップ重視の攻撃型（`順位点 +45 / 0 / -15 / -30`） | 固有EV（`pt`） | `49.1 MB`（`A・B・C` 共通・Android APK 同梱済） |
 | **Miai B** | 攻守バランス標準型（`順位点 +45 / +15 / -15 / -45`） | 固有EV（`pt`） | `A・B・C` 共通（追加 `0 MB`） |
-| **Miai C** | ラス回避の守備型（`順位点 +30 / +15 / 0 / -45`）・**チャレンジ公式基準** | 固有EV（`pt`） | `A・B・C` 共通（追加 `0 MB`） |
+| **Miai C** | ラス回避の守備型（`順位点 +30 / +15 / 0 / -45`）・**チャレンジの初期設定** | 固有EV（`pt`） | `A・B・C` 共通（追加 `0 MB`） |
 | **Miai H** | 別学習重みのラス回避特化（`順位点 +30 / +15 / 0 / -45`） | 固有EV（`pt`） | `49.1 MB`（`H` 選択時のみ遅延取得） |
+| **Epsilon-Prism 4.0 バランス** | FP16 軽量 ONNX / MIT / 順位点 `+45/+15/-15/-45` | EV (×54 → pt) | `19.2 MB` |
+| **Epsilon-Prism 4.0 アタック** | FP16 軽量 ONNX / MIT / 順位点 `+45/+5/-15/-35` | EV (×48 → pt) | `19.2 MB` |
+| **Epsilon-Prism 4.0 ディフェンス** | FP16 軽量 ONNX / MIT / 順位点 `+30/+15/0/-45` | EV (×45 → pt) | `19.2 MB` |
 | **Epsilon-Prism v760** | 軽量FP32 ONNXモデル | **Miai C/H基準 換算EV（`×45` 換算）** | `6.8 MB`（+ ONNXランタイム WASM `27.4 MB` 初回のみ） |
 | **PxR 7M v1.2** | 方策専用 ONNX + Rust WASM | 非対応（`—`、一致率・悪手率評価） | `22.2 MB`（ONNXランタイム共有） |
 
-> **EV損失（`pt`）について**: Miai 4麻公式の `pt` は順位ウマ（例：Miai C/H `[+30, +15, 0, -45]`）＋素点 `(点数 - 25,000) / 10,000` 基準です。Epsilon-Prismの元報酬（天鳳7段比率 `[+2/3, +1/3, 0, -1]`）に `×45` を掛けることで Miai C/H の順位報酬と厳密に一致させています。  
+> **EV損失（`pt`）について**: Miai 4麻公式の `pt` は順位ウマ（例：Miai C/H `[+30, +15, 0, -45]`）＋素点 `(点数 - 25,000) / 10,000` 基準です。Epsilon-Prism v760の元報酬（天鳳7段比率 `[+2/3, +1/3, 0, -1]`）に `×45` を掛けることで Miai C/H の順位報酬と厳密に一致させています。  
 > **5段階EV損失分類（クリックで 1件目 → 2件目 → 3件目 へ順番移動）**:  
 > `その他不一致`（`-0.01~0.1`） · `疑問手?!`（`-0.1~0.3`） · `悪手?`（`-0.3~0.6`） · `大悪手??`（`-0.6~1.0`） · `致命的悪手????`（`-1.0↑`）
 
@@ -226,8 +232,8 @@
 
 ### ① 対局開始＆チャレンジモード（`対局` タブ・ロビー）
 1. **通常対局 vs チャレンジモード**:
-   - **通常対局**: `東風戦` / `半荘戦`、`西入あり`、6モデルの自由構成、3段階リアルタイムAI（`OFF / 打牌直後 / 常時`）、一手戻す、危険度などを自由に設定して練習できます。
-   - **チャレンジモード・公式段位推定**: `Miai C` 半荘戦固定となり、**リアルタイムAI（`OFF`）・危険度・現物表示・一手戻す・局中検討** がロックされます（**基本アシスト機能** および **局終了直後の即時検討** は利用可）。完走した半荘結果が公式推定段位とランキングに反映されます。
+   - **通常対局**: `東風戦` / `半荘戦`、`西入あり`、9モデルの自由構成、3段階リアルタイムAI（`OFF / 打牌直後 / 常時`）、一手戻す、危険度などを自由に設定して練習できます。
+   - **チャレンジモード・公式段位推定**: 選択したAIとの半荘戦固定となり、**リアルタイムAI（`OFF`）・危険度・現物表示・一手戻す・局中検討** がロックされます（**基本アシスト機能** および **局終了直後の即時検討** は利用可）。完走した半荘結果が公式推定段位とランキングに反映されます。
 2. **画面向き・操作設定**:
    - **画面向き**: Androidアプリは **横画面デフォルト**（ロビーで縦画面へ切替可）、モバイルWebは縦画面デフォルト（横切替可）。
    - **打牌操作＆AI速度**: `2タップ（推奨）` / `1タップ` / `上スワイプ`、AI打牌速度（`速い / 普通 / 遅い 0.8秒`）。
@@ -247,7 +253,7 @@
 
 ### ④ 検討ビューア＆モバイル横画面検討UI
 - **色別同時グラフ**: 2モデル以上で解析した手順では、手牌の上と鳴き・立直比較枠にモデル別カラー棒グラフ（`A` 空色・`B` 紫・`C` 緑・`H` 金・`Prism` ピンク・`PxR` オレンジ）を並列表示します。
-- **刷新モバイル横画面検討UI（`v1.0.8`）**: 右側専用パネルにAI推奨候補をすっきりした水平バーで表示。ナビゲーションも **`前局 / 前の違い / <（自分の前番） / >（自分の次番） / 次の違い / 次局`** に整理し、上部 **`What-If`** から即座に局面編集へ移れます。
+- **刷新モバイル横画面検討UI（`v1.0.9`）**: 右側専用パネルにAI推奨候補をすっきりした水平バーで表示。ナビゲーションも **`前局 / 前の違い / <（自分の前番） / >（自分の次番） / 次の違い / 次局`** に整理し、上部 **`What-If`** から即座に局面編集へ移れます。
 - **下部タイムラインスクラブ＆5段階ミス順送り**: 5段階カラーのタイムラインをドラッグ/スワイプで連続移動し、ミスチップクリックで `1/N → 2/N` と順番に巡回できます。
 
 ### ⑤ 弱点レポート・推定段位＆オフライン優先ランキング（`弱点` タブ）
@@ -302,7 +308,7 @@
 
 - **100% オフライン優先（Offline-First）**: 麻雀ルール・AI推論（WebGPU/WASM）・対局履歴・メモ・弱点分析・推定段位・復習クイズはすべて端末内（IndexedDB + OPFS）で完結します。
 - **最小通信ポリシー**: 対局中の外部通信は **0件** です。ユーザーが明示的に **`ランキング登録 / 更新`** を押した瞬間のみ Supabase ランキングへ短時間接続し（ニックネーム・集計値・匿名端末ハッシュのみ送信、牌譜や個人情報は一切送信しません）、Androidアプリの更新確認では GitHub Releases のバージョン情報のみ参照します。
-- **Android APK（`v1.0.8`）**: [GitHub Releases (`v1.0.8`)](https://github.com/mentangping9-bit/miai-trainer/releases/tag/v1.0.8) の `miai-trainer-v1.0.8-android.apk`には `Miai A/B/C` モデルが同梱されており、インストール直後からオフライン動作＆アプリ内更新チェックに対応しています。
+- **Android APK（`v1.0.9`）**: [GitHub Releases (`v1.0.9`)](https://github.com/mentangping9-bit/miai-trainer/releases/tag/v1.0.9) の `miai-trainer-v1.0.9-android.apk`には `Miai A/B/C` モデルが同梱されており、インストール直後からオフライン動作＆アプリ内更新チェックに対応しています。
 - **PWAインストール＆ローカル起動**: Chrome/Edge「アプリをインストール」・Safari「ホーム画面に追加」に対応。本リポジトリはビルド済み静的リリースのためクローン後そのまま起動できます。
   ```bash
   git clone https://github.com/mentangping9-bit/miai-trainer.git
@@ -320,18 +326,18 @@
 
 ## 1. Overview & Key Features
 
-**MIAI Trainer** is a **100% on-device, offline-first, free 4-player Riichi Mahjong (Aka-ari) AI trainer, weakness analyzer, and review app** available both in the browser and as a **standalone Android APK (`v1.0.8`)**.  
+**MIAI Trainer** is a **100% on-device, offline-first, free 4-player Riichi Mahjong (Aka-ari) AI trainer, weakness analyzer, and review app** available both in the browser and as a **standalone Android APK (`v1.0.9`)**.  
 Matches, AI inference (WebGPU/WASM), expected-tier estimation, weakness analytics, and review quizzes all run **100% locally offline**. The Android APK bundles `Miai A/B/C` directly inside the app so you can play immediately even in airplane mode.
 
-- **🆕 Challenge Mode · Expected Tier (Mahjong Soul / Tenhou) & Offline-First Global Ranking**: Play fair Hanchan matches on `Miai C` with live AI locked `OFF` to estimate your cross-platform tier. Games 1–9 show an immediate provisional (`Uncertain`) tier; completing **10+ Hanchan** unlocks **Global Top 50 Ranking** submission (internet is used *only* at the moment you click Submit/Refresh).
-- **Changes in v1.0.8** — Miai runs on the CPU via WASM on Android. If the browser loses its WebGPU device, Miai switches to WASM and retries the same position automatically. When calling 4 with 2335, chi choices now appear in ascending order (23 → 35). Higher-priority opponent calls resolve immediately (ron > kan = pon > chi). Updated rules across all five axes better distinguish hand building from defensive play.
+- **🆕 Challenge Mode · Expected Tier (Mahjong Soul / Tenhou) & Offline-First Global Ranking**: Play fair Hanchan matches with live AI locked `OFF` to estimate your cross-platform tier. Games 1–9 show an immediate provisional (`Uncertain`) tier; completing **10+ Hanchan** unlocks **Global Top 50 Ranking** submission (internet is used *only* at the moment you click Submit/Refresh).
+- **Changes in v1.0.9** — Choose Miai C (default), Prism 4.0 Balance, Attack, Defence, or Prism v760 in Challenge Mode. Completed Hanchan count together toward your expected tier and global ranking using each match's chosen evaluator.
 - **Five axes on a radar chart** score calls, push/fold, Riichi, tile efficiency, and hand building from 0 to 100. Stronger skills extend farther from the center. Each axis shows estimated Mahjong Soul and Tenhou ranks.
 - **Play from here** starts a new match from the selected position. **Back to match** returns to the original game. Go back during loading to cancel and stay on the current screen.
 - **Single-game estimates** appear in the final settlement and match report alongside a luck score. This release also fixes a display error that showed two red fives in a kan.
 - **🆕 Blunder (`-0.6pt↑`) & Saved-Position Offline Review Quiz**: Replay your own major blunders or bookmarked (`★`) spots on an interactive mahjong table without AI hints — discard, riichi, call, or pass for instant grading (`Perfect / Acceptable / Wrong`), AI recommendation bars, EV comparison, and mastery tracking.
-- **🆕 Mode-Split Weakness Report · Bulk Include (Undo) · Blind Review Toggle · Meld Post-Call Highlight (`v1.0.8`)**: Split the Weakness Report into dedicated **`Challenge` / `Normal`** tabs with bulk completed-match inclusion and lossless **Undo**. Added **`AI: ON/OFF`** (`A` hotkey) for spoiler-free blind review, **click-any-meld post-call discard highlighting**, and History **`All / Done / Incomplete` tabs with bulk incomplete-match cleanup**.
-- **🆕 Android App (`v1.0.8` APK) & Overhauled Mobile Landscape Review UI**: Landscape-first Android experience (portrait switchable), bundled offline `Miai A/B/C`, in-app update notifications, clean right-hand horizontal AI recommendation bars in landscape review, `Prev Diff / Next Diff`, `< >` turn jumping, and `What-If` editor shortcut.
-- **6 Open-Source Mahjong AI Models & Multi-Engine Graphs**: Supports `Miai A / B / C / H`, `Epsilon-Prism v760`, and `PxR 7M v1.2` with lightweight single-worker runtime, simultaneous color-coded comparison bars, and automatic **Consensus Blunders**.
+- **🆕 Mode-Split Weakness Report · Bulk Include (Undo) · Blind Review Toggle · Meld Post-Call Highlight (`v1.0.9`)**: Split the Weakness Report into dedicated **`Challenge` / `Normal`** tabs with bulk completed-match inclusion and lossless **Undo**. Added **`AI: ON/OFF`** (`A` hotkey) for spoiler-free blind review, **click-any-meld post-call discard highlighting**, and History **`All / Done / Incomplete` tabs with bulk incomplete-match cleanup**.
+- **🆕 Android App (`v1.0.9` APK) & Overhauled Mobile Landscape Review UI**: Landscape-first Android experience (portrait switchable), bundled offline `Miai A/B/C`, in-app update notifications, clean right-hand horizontal AI recommendation bars in landscape review, `Prev Diff / Next Diff`, `< >` turn jumping, and `What-If` editor shortcut.
+- **9 Open-Source Mahjong AI Models & Multi-Engine Graphs**: Supports `Miai A / B / C / H`, `Epsilon-Prism 4.0 (Balance / Attack / Defence)` · `Epsilon-Prism v760`, and `PxR 7M v1.2` with lightweight single-worker runtime, simultaneous color-coded comparison bars, and automatic **Consensus Blunders**.
 - **5-Tier EV-Loss Breakdown & Click-to-Cycle**: `Minor Diff` / `Inaccuracy?!` / `Mistake?` / `Blunder??` / `Critical????` counters cycle directly (`1/3 → 2/3 → 3/3`) on click.
 - **Bookmarks, Paused Memos, 2D What-If Position Editor & Interrupted Match Resume**: Direct click-to-replace/delete river editing, instant AI reanalysis, automatic local resume, and zero-reload `KO / JA / EN` switching.
 
@@ -343,12 +349,15 @@ Matches, AI inference (WebGPU/WASM), expected-tier estimation, weakness analytic
 | --- | --- | --- | --- |
 | **Miai A** | Top-seeking aggressive (`Uma +45 / 0 / -15 / -30`) | Native EV (`pt`) | `49.1 MB` (shared by `A·B·C` · bundled in Android APK) |
 | **Miai B** | Balanced standard (`Uma +45 / +15 / -15 / -45`) | Native EV (`pt`) | Shared with `A·B·C` (`0 MB` extra) |
-| **Miai C** | Last-avoidance defensive (`Uma +30 / +15 / 0 / -45`) · **Challenge Benchmark** | Native EV (`pt`) | Shared with `A·B·C` (`0 MB` extra) |
+| **Miai C** | Last-avoidance defensive (`Uma +30 / +15 / 0 / -45`) · **Challenge default** | Native EV (`pt`) | Shared with `A·B·C` (`0 MB` extra) |
 | **Miai H** | Dedicated last-avoidance weights (`Uma +30 / +15 / 0 / -45`) | Native EV (`pt`) | `49.1 MB` (lazy-loaded only when selected) |
+| **Epsilon-Prism 4.0 Balance** | Lightweight FP16 ONNX · MIT · Placement `+45/+15/-15/-45` | EV (×54 → pt) | `19.2 MB` |
+| **Epsilon-Prism 4.0 Attack** | Lightweight FP16 ONNX · MIT · Placement `+45/+5/-15/-35` | EV (×48 → pt) | `19.2 MB` |
+| **Epsilon-Prism 4.0 Defence** | Lightweight FP16 ONNX · MIT · Placement `+30/+15/0/-45` | EV (×45 → pt) | `19.2 MB` |
 | **Epsilon-Prism v760** | Lightweight FP32 ONNX model | **Normalized EV** (scaled `×45` to Miai C/H pt) | `6.8 MB` (+ ONNX Runtime WASM `27.4 MB` once) |
 | **PxR 7M v1.2** | Policy-only ONNX + Rust WASM | Unavailable (`—`; Agreement & Blunder Rate) | `22.2 MB` (shares ONNX Runtime) |
 
-> **EV Loss (`pt`) Scale**: Official Miai `pt` combines placement bonus (e.g. Miai C/H `[+30, +15, 0, -45]`) plus raw score `(score - 25,000) / 10,000`. Epsilon-Prism's Tenhou utility `[+2/3, +1/3, 0, -1]` scales by exact `×45` to match Miai C/H placement rewards.  
+> **EV Loss (`pt`) Scale**: Official Miai `pt` combines placement bonus (e.g. Miai C/H `[+30, +15, 0, -45]`) plus raw score `(score - 25,000) / 10,000`. Epsilon-Prism v760's Tenhou utility `[+2/3, +1/3, 0, -1]` scales by exact `×45` to match Miai C/H placement rewards.  
 > **5-Tier EV-Loss Breakdown (click any count to cycle 1st → 2nd → 3rd → 1st)**:  
 > `Minor Diff` (`-0.01~0.1`) · `Inaccuracy?!` (`-0.1~0.3`) · `Mistake?` (`-0.3~0.6`) · `Blunder??` (`-0.6~1.0`) · `Critical????` (`-1.0↑`)
 
@@ -358,8 +367,8 @@ Matches, AI inference (WebGPU/WASM), expected-tier estimation, weakness analytic
 
 ### 1) Starting a Match & Challenge Mode (`Play` Tab / Lobby)
 1. **Practice Match vs. Challenge Mode**:
-   - **Practice Match**: Freely configure `East` / `South`, `West extension`, any of the 6 AI models, 3-stage live AI (`OFF / After / Always`), danger meter, and Undo.
-   - **Challenge Mode · Official Tier**: Fixed to `Miai C` Hanchan with **Live AI (`OFF`), Danger, Genbutsu, Undo, and mid-hand Review locked** (basic **Assist** and **immediate post-hand review** remain allowed). Completed Hanchan matches count toward your official expected tier and global ranking.
+   - **Practice Match**: Freely configure `East` / `South`, `West extension`, any of the 9 AI models, 3-stage live AI (`OFF / After / Always`), danger meter, and Undo.
+   - **Challenge Mode · Official Tier**: Fixed to Hanchan with the selected AI with **Live AI (`OFF`), Danger, Genbutsu, Undo, and mid-hand Review locked** (basic **Assist** and **immediate post-hand review** remain allowed). Completed Hanchan matches count toward your official expected tier and global ranking.
 2. **Orientation, Controls & Speed**:
    - **Orientation**: Android APK defaults to **Landscape** (portrait switchable in Lobby); mobile web defaults to Portrait (landscape switchable).
    - **Discard Input & AI Speed**: `2-Tap (Recommended)`, `1-Tap`, or `Swipe Up`, plus AI discard speed (`Fast / Normal / Slow 0.8s`).
@@ -375,11 +384,11 @@ Matches, AI inference (WebGPU/WASM), expected-tier estimation, weakness analytic
 ### 3) Match End · 5-Tier Counters · Multi-Model Results (`Match Report`)
 1. On match end, all **5 EV-loss tiers** are counted immediately — click any tier to jump straight to its first turn in Review.
 2. Toggle **Include match in Weakness Report** to automatically feed the match into your 5-axis weakness breakdown and blunder quiz pool.
-3. Select 2–6 models to run sequential multi-model review, generating the **Per-Model Results Table** and **Consensus Blunders**.
+3. Select 2–9 models to run sequential multi-model review, generating the **Per-Model Results Table** and **Consensus Blunders**.
 
 ### 4) Review Viewer & Overhauled Mobile Landscape Review UI
 - **Simultaneous Color-Coded Bars**: Side-by-side color bars per engine (`A` Sky · `B` Violet · `C` Emerald · `H` Gold · `Prism` Pink · `PxR` Orange) above hand tiles and call/riichi boxes.
-- **Mobile Landscape Review (`v1.0.8`)**: Clean right-hand horizontal AI recommendation panel, streamlined navigation (`Prev Round / Prev Diff / < / > / Next Diff / Next Round`), and top-bar **`What-If`** button.
+- **Mobile Landscape Review (`v1.0.9`)**: Clean right-hand horizontal AI recommendation panel, streamlined navigation (`Prev Round / Prev Diff / < / > / Next Diff / Next Round`), and top-bar **`What-If`** button.
 - **Timeline Scrubber & 5-Tier Cycling**: Drag/swipe the bottom EV timeline for smooth continuous scrubbing, or click any 5-tier chip to cycle (`1/N → 2/N`).
 
 ### 5) Weakness Report · Expected Tier & Offline-First Ranking (`Weakness` Tab)
@@ -434,7 +443,7 @@ Matches, AI inference (WebGPU/WASM), expected-tier estimation, weakness analytic
 
 - **100% Offline-First Design**: Game rules, AI inference (WebGPU/WASM), history, memos, weakness analytics, tier estimation, and review quizzes execute strictly on-device (IndexedDB + OPFS).
 - **Minimal Opt-In Network Policy**: **Zero external network requests** occur during gameplay or offline training. Only explicit **`Submit / Refresh Ranking`** taps briefly contact Supabase (sending solely your nickname, aggregate Challenge stats, and an anonymous device token hash — never game logs or personal info), and the Android in-app updater only fetches GitHub Releases metadata.
-- **Android APK (`v1.0.8`)**: Download `miai-trainer-v1.0.8-android.apk` from [GitHub Releases (`v1.0.8`)](https://github.com/mentangping9-bit/miai-trainer/releases/tag/v1.0.8) — bundles `Miai A/B/C` offline out of the box and notifies you inside the app whenever a newer release ships.
+- **Android APK (`v1.0.9`)**: Download `miai-trainer-v1.0.9-android.apk` from [GitHub Releases (`v1.0.9`)](https://github.com/mentangping9-bit/miai-trainer/releases/tag/v1.0.9) — bundles `Miai A/B/C` offline out of the box and notifies you inside the app whenever a newer release ships.
 - **PWA Install & Self-Host**: Installable via Chrome/Edge ("Install App") or Safari ("Add to Home Screen"), or serve this prebuilt static release locally:
   ```bash
   git clone https://github.com/mentangping9-bit/miai-trainer.git
@@ -458,6 +467,7 @@ This project is provided strictly for **non-commercial, free** use, built upon t
 | **Miai AI Weights** (`4p`, `4p-H`) | Miai Mahjong by nanomena ([riichi.miai.moe](https://riichi.miai.moe/)) | Miai Model License 1.0 ([MODEL-LICENSE.txt](licenses/MODEL-LICENSE.txt)) |
 | **Mikiri Inference Engine** | Mikiri by nanomena | MIT License ([Mikiri-MIT.txt](licenses/Mikiri-MIT.txt)) |
 | **Epsilon-Prism v760 Weights** | KoutaChan ([github.com/KoutaChan/Epsilon](https://github.com/KoutaChan/Epsilon)) | MIT License ([PRISM-WEIGHTS-MIT.txt](licenses/PRISM-WEIGHTS-MIT.txt)) |
+| **Epsilon-Prism 4.0 Weights** | KoutaChan ([github.com/KoutaChan/Epsilon](https://github.com/KoutaChan/Epsilon)) | MIT License ([PRISM-V4-WEIGHTS-MIT.txt](public/licenses/PRISM-V4-WEIGHTS-MIT.txt)) |
 | **PxR Mahjong (`7M v1.2`)** | Shintaro Minami ([github.com/ShintaroMinami/pxr-mahjong](https://github.com/ShintaroMinami/pxr-mahjong)) | Code: MIT ([PXR-MIT.txt](licenses/PXR-MIT.txt)) · Weights: **CC BY-NC 4.0** ([PXR-WEIGHTS-CC-BY-NC-4.0.txt](licenses/PXR-WEIGHTS-CC-BY-NC-4.0.txt)) |
 | **ONNX Runtime Web** | Microsoft ONNX Runtime | MIT License ([ORT-MIT.txt](licenses/ORT-MIT.txt)) |
 | **RiichiEnv / Yamawake References** | Open-source Riichi references | Apache-2.0 ([RiichiEnv-Apache-2.0.txt](licenses/RiichiEnv-Apache-2.0.txt)) · MIT ([Yamawake-MIT.txt](licenses/Yamawake-MIT.txt)) |
